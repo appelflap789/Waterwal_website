@@ -3,6 +3,10 @@ window.WATERWAL = {
   // Cloudflare Worker (zie worker/). Wordt alleen nog gebruikt voor /subscribe (wachtlijst).
   WORKER_URL: 'https://waterwal-risk.waterwal.workers.dev',
 
+  // Zakkenadvies ("Zoveel zakken heb je nodig") na de adrescheck.
+  // Staat voorlopig UIT. Zet op true om het weer te tonen; de sectie zelf staat nog gewoon in index.html.
+  SHOW_ADVICE: false,
+
   // ── De zak ──────────────────────────────────────────────────────────────
   // LET OP: de maten hieronder zijn AANNAMES. Meet een echte, opgezwollen zak
   // en vul de waarden in; het advies en de tekening rekenen automatisch mee.

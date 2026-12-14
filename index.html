@@ -7,7 +7,7 @@
   <meta name="description" content="Vul je adres in en zie hoe hoog het water bij een wolkbreuk tegen je gebouw komt. Waterwal-zakken zwellen in 3 tot 4 minuten op tot een dam. Zonder zand, plat op te bergen.">
   <meta name="theme-color" content="#0b5943">
   <meta property="og:title" content="Hoe hoog komt het water bij jouw voordeur?">
-  <meta property="og:description" content="Check of je gebouw rood kleurt op de kaart van de Klimaateffectatlas en krijg een zakkenadvies.">
+  <meta property="og:description" content="Check of je gebouw rood kleurt op de kaart van de Klimaateffectatlas en zie hoe hoog het water bij je voordeur komt.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:image" content="assets/img/hero-deur.webp">
@@ -39,42 +39,51 @@
 
   <main id="top">
     <!-- ───────────── Hero: adrescheck ───────────── -->
-    <section class="hero" id="check">
-      <div class="wrap hero__grid">
+    <section class="hero hero--story" id="check">
+      <div class="wrap">
         <div class="hero__intro">
-          <h1>Hoe hoog komt het water bij jouw voordeur?</h1>
-          <p class="lede">Vul je adres in. Je ziet hoe hoog regenwater bij een wolkbreuk tegen je gebouw komt, en hoeveel zakken je nodig hebt.</p>
+          <h1>Het regent niet vaker.<br>Wel harder.</h1>
+          <p class="lede">Steeds vaker vallen er zware regenbuien, en het KNMI verwacht dat ze nog heftiger worden. In 2024 keerden verzekeraars ruim 100 miljoen euro uit voor regenschade aan huizen en auto’s. Een huiseigenaar claimt gemiddeld zo’n 2.000 euro. Met Waterwal beperk je die schade.</p>
 
           <form class="check" id="checkForm" autocomplete="off" novalidate>
-            <label class="check__label" for="addr">Je adres</label>
-            <div class="combo">
-              <svg class="combo__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-              <input id="addr" name="addr" type="text" inputmode="search" enterkeyhint="search"
-                     placeholder="Postcode en huisnummer, of straat en plaats"
-                     role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addrList" aria-describedby="checkMsg">
-              <ul class="combo__list" id="addrList" role="listbox" aria-label="Adressuggesties" hidden></ul>
+            <label class="check__label sr-only" for="addr">Je adres</label>
+            <div class="check__row">
+              <div class="combo">
+                <svg class="combo__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input id="addr" name="addr" type="text" inputmode="search" enterkeyhint="search"
+                       placeholder="Postcode en huisnummer"
+                       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addrList" aria-describedby="checkHint checkMsg">
+                <ul class="combo__list" id="addrList" role="listbox" aria-label="Adressuggesties" hidden></ul>
+              </div>
+              <button class="btn btn--primary btn--big" type="submit" id="checkBtn">
+                <span class="btn__label">Check mijn adres</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
             </div>
-            <button class="btn btn--primary btn--big" type="submit" id="checkBtn">
-              <span class="btn__label">Check mijn adres</span>
-              <span class="spinner" aria-hidden="true"></span>
-            </button>
             <p class="check__msg" id="checkMsg" role="status" aria-live="polite"></p>
           </form>
 
-          <ul class="notes">
-            <li>Gratis</li>
-            <li>Zonder account</li>
-            <li>Je adres wordt niet opgeslagen</li>
+          <p class="hero__hint" id="checkHint">Zie hoe hoog het water bij jouw voordeur komt. Gratis, zonder account. <button class="link" type="button" id="manualBtn">Zelf een waterhoogte kiezen</button></p>
+          <details class="hero__sources">
+          <summary>Bronnen</summary>
+          <ul>
+            <li><a href="https://www.knmi.nl/over-het-knmi/nieuws/aantal-dagen-met-zware-neerslag-toegenomen-door-hogere-temperaturen/" target="_blank" rel="noopener">KNMI, juni 2026</a>: ongeveer 9 dagen per jaar met meer dan 50 mm regen, tegen ongeveer 5 in de vorige eeuw</li>
+            <li><a href="https://www.knmi.nl/over-het-knmi/nieuws/knmi23klimaatscenario-s" target="_blank" rel="noopener">KNMI’23-klimaatscenario’s</a>: zware buien worden intenser</li>
+            <li><a href="https://www.verzekeraars.nl/publicaties/actueel/ruim-100-miljoen-aan-schade-door-neerslag" target="_blank" rel="noopener">Verbond van Verzekeraars, juni 2025</a>: ruim 100 miljoen euro uitgekeerd voor regenschade aan huizen en auto’s in 2024</li>
+            <li><a href="https://klimaatadaptatienederland.nl/actueel/actueel/nieuws/2020/schade-extreme-neerslag-storm/" target="_blank" rel="noopener">Klimaatadaptatie Nederland, juli 2020</a>: huiseigenaren claimen bij extreme regen gemiddeld zo’n 2.000 euro via hun opstal- of inboedelverzekering</li>
           </ul>
-          <p class="hero__alt">
-            <button class="link" type="button" id="manualBtn">Liever zelf een waterhoogte kiezen?</button>
-          </p>
+        </details>
         </div>
 
-        <figure class="hero__photo">
-          <img src="assets/img/hero-deur.webp" width="1100" height="1366" alt="Zwarte, opgezwollen zakken in verband gestapeld voor een houten voordeur in een bakstenen gevel">
-          <p class="hero__chip"><i aria-hidden="true">!</i>Voorbeeld: Polderweg 12 · tot 15 cm water</p>
-        </figure>
+        <div class="hero__media">
+          <video class="hero__video" id="heroVideo" muted loop playsinline preload="metadata" poster="assets/video/hero-water.webp" aria-hidden="true">
+            <source src="assets/video/hero-water.webm" type="video/webm">
+            <source src="assets/video/hero-water.mp4" type="video/mp4">
+          </video>
+          <button class="hero__pause" type="button" id="heroPause" aria-pressed="false" aria-label="Video pauzeren" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -87,23 +96,20 @@
             <p class="result__value"><span class="result__pre" id="resPre">Tot</span> <strong id="resValue">–</strong> <span id="resPost">water</span></p>
             <p class="result__sub" id="resSub"></p>
             <div class="risk verdict" id="resRisk" hidden>
-              <p class="risk__label"><i class="risk__dot verdict__dot" id="resRiskDot" aria-hidden="true"></i><span id="resRiskLabel"></span></p>
+              <p class="risk__label" id="resRiskLabel"></p>
               <p class="risk__text" id="resRiskText"></p>
-              <p class="fit" id="resFit" hidden><i class="fit__icon" aria-hidden="true"></i><span id="resFitText"></span></p>
+              <p class="risk__text" id="resFit" hidden></p>
+              <p class="risk__text risk__sewer" id="resSewer"></p>
             </div>
           </div>
 
-          <p class="result__label" id="chipsLabel">Kies een bui</p>
-          <div class="chips" id="chips" role="radiogroup" aria-labelledby="chipsLabel"></div>
-
           <a class="btn btn--primary" href="#advies" id="toAdvice">Bekijk mijn zakkenadvies <span aria-hidden="true">↓</span></a>
-          <p class="fineprint">Berekend met de Klimaateffectatlas (2026): waterdiepte bij hevige neerslag (70 en 90 mm in een uur) en de FCAB-omgevingsscore wateroverlast. Het gaat om regenwater dat op straat blijft staan, niet om rivieren, meren of zee (kijk daarvoor op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>). Nu alleen voor Utrecht en directe omgeving. Geen garantie.</p>
         </div>
             <div class="card card--map outcome__map" id="mapCard" hidden>
               <div class="card__head">
                 <h3>Je adres op de kaart</h3>
-                <span class="pill pill--quiet" id="mapScenario"></span>
               </div>
+              <div class="chips chips--seg" id="chips" role="radiogroup" aria-label="Kies een bui"></div>
               <div class="maptoggles" role="group" aria-label="Wat wil je op de kaart zien?">
                 <label class="maptoggle"><input type="checkbox" id="mapGebouwen" checked> Gebouwen (FCAB)</label>
                 <label class="maptoggle"><input type="checkbox" id="mapWater" checked> Water op straat</label>
@@ -114,8 +120,14 @@
                 <ul class="maplegend maplegend--gebouw" id="legendGebouwen" aria-label="FCAB-klassen"></ul>
                 <p class="maplegend__title">Water op straat</p>
                 <ul class="maplegend" id="legendWater" aria-label="Waterdiepte op straat"></ul>
-                <p>De kaart volgt de bui die je hierboven kiest. Bron: Klimaateffectatlas, 2026 (CC BY 4.0).</p>
+                <p>De kaart volgt de bui die je kiest.</p>
               </div>
+              <details class="mapsources">
+                <summary>Bronnen</summary>
+                <p>Berekend met de Klimaateffectatlas (2026): waterdiepte bij hevige neerslag (70 en 90 mm in een uur) en de FCAB-omgevingsscore wateroverlast. Het gaat om regenwater dat op straat blijft staan, niet om rivieren, meren of zee (kijk daarvoor op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>). Nu alleen voor Utrecht en directe omgeving. Geen garantie.</p>
+                <p id="resBron"></p>
+                <p>Kaart: Klimaateffectatlas, 2026 (CC BY 4.0).</p>
+              </details>
             </div>
       </div>
     </section>
@@ -272,7 +284,7 @@
         </div>
         <div class="versus">
           <figure class="versus__item reveal">
-            <img src="assets/img/zandzakken.webp" width="1100" height="821" loading="lazy" alt="Een pallet vol zandzakken in een schuur, met zand op de vloer ernaast">
+            <img src="assets/img/zandzakken.webp" width="1100" height="822" loading="lazy" alt="Een pallet vol zandzakken in een stoffige bakstenen schuur, naast een kruiwagen, een bezem en een emmer">
             <figcaption>
               <h3>20 zandzakken</h3>
               <ul class="list list--minus">
@@ -458,5 +470,6 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/hero-video.js"></script>
 </body>
 </html>

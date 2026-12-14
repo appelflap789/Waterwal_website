@@ -5,6 +5,7 @@
   'use strict';
 
   var C = window.WATERWAL;
+  var SHOW_ADVICE = C.SHOW_ADVICE !== false; // zakkenadvies aan/uit, zie config.js
   var B = C.BAG;
   document.documentElement.classList.add('js');
 
@@ -306,7 +307,6 @@
       if (state.klasse) dot.style.background = klasseOf(s.id).color;
       b.appendChild(dot);
       var name = el('span', { class: 'chip__name' }, s.name);
-      name.appendChild(el('small', null, s.freq));
       b.appendChild(name);
       b.appendChild(el('span', { class: 'chip__depth' }, d == null ? 'droog' : fmtDepth(d)));
       b.addEventListener('click', function () { selectScenario(s.id, true); });
@@ -344,7 +344,6 @@
     var d = state.risk[sc.id];
     var box = $('#resRisk');
     box.setAttribute('data-level', K.level);
-    $('#resRiskDot').style.background = K.color;
     var label;
     if (k === 1) label = 'Geen gegevens voor je gebouw';
     else if (k === 2) label = 'Geen hinderlijk water tegen je gebouw';
@@ -352,14 +351,25 @@
     $('#resRiskLabel').textContent = label;
     var bron = sc.id === 'r70' && !state.fcabOfficial
       ? 'berekend volgens de FCAB-methode (dit gebouw staat niet in de FCAB-kaart)' : sc.bron;
-    $('#resRiskText').textContent = k === 1
-      ? 'Voor dit gebouw is geen waterdiepte bekend.'
-      : 'Bij ' + sc.when + ' (' + sc.freq + '). Op de kaart kleurt je gebouw ' + COLOR_WORD[k] + '. Bron: ' + bron + '.';
+    $('#resBron').textContent = 'Kleur van je gebouw: ' + bron + '.';
+    var text, sewer;
+    if (k === 1) {
+      text = 'Voor dit gebouw is geen waterdiepte bekend.';
+      sewer = 'Let op: ook zonder water op straat kan rioolwater via je wc, douche of afvoerputje naar binnen lopen.';
+    } else if (k === 2) {
+      text = 'Op de kaart kleurt je huis wit. Van buiten krijg je bij deze bui waarschijnlijk geen last van wateroverlast.';
+      sewer = 'Maar ook dan kan rioolwater via je wc, douche of afvoerputje naar binnen lopen als het riool de regen niet aankan.';
+    } else {
+      text = 'Op de kaart kleurt je huis ' + COLOR_WORD[k] + '. Je kunt bij deze bui last krijgen van wateroverlast.';
+      sewer = 'En niet alleen via de deur: als het riool de regen niet aankan, kan rioolwater ook via je wc, douche of afvoerputje naar binnen lopen.';
+    }
+    $('#resRiskText').textContent = text;
+    $('#resSewer').textContent = sewer;
     var fit = null;
-    if (d != null && d * 100 <= B.helpLimitCm) fit = { f: 'ja', t: 'Zakken kunnen helpen: water van ' + fmtDepth(d) + ' houd je met een stapel zakken voor de deur buiten.' };
-    else if (d != null) fit = { f: 'nee', t: 'Zo hoog keren zakken het water niet meer volledig. Lees het advies hieronder.' };
+    if (d != null && d * 100 <= B.helpLimitCm) fit = 'Zakken kunnen helpen: water van ' + fmtDepth(d) + ' houd je met een stapel zakken voor de deur buiten.';
+    else if (d != null) fit = 'Zo hoog keren zakken het water niet meer volledig.' + (SHOW_ADVICE ? ' Lees het advies hieronder.' : '');
     $('#resFit').hidden = !fit;
-    if (fit) { $('#resFit').setAttribute('data-fit', fit.f); $('#resFitText').textContent = fit.t; }
+    if (fit) $('#resFit').textContent = fit;
     box.hidden = false;
   }
 
@@ -369,9 +379,11 @@
     state.scenario = C.SCENARIOS[0].id;
     renderChips();
     selectScenario(state.scenario, false);
-    $('#advies').hidden = false;
-    renderOpenings();
-    renderAdvice();
+    if (SHOW_ADVICE) {
+      $('#advies').hidden = false;
+      renderOpenings();
+      renderAdvice();
+    }
     initMap();
     $('#uitkomst').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -405,11 +417,17 @@
       $('#resSub').textContent = 'Bij ' + sc.when + ' staat er geen hinderlijk water tegen je gevel.';
     } else {
       $('#resPre').textContent = 'Tot'; $('#resValue').textContent = fmtDepth(d); $('#resPost').textContent = 'water';
-      $('#resSub').textContent = 'Tegen je gevel bij ' + sc.when + ', ' + sc.freq + '.';
+      $('#resSub').textContent = 'Tegen je gevel bij ' + sc.when + '.';
     }
   }
 
   $('#resChange').addEventListener('click', function () { input.focus(); input.select(); });
+
+  if (!SHOW_ADVICE) {
+    // zonder zakkenadvies hebben deze knoppen geen doel
+    $('#manualBtn').hidden = true;
+    $('#toAdvice').hidden = true;
+  }
 
   $('#manualBtn').addEventListener('click', function () {
     if (state.mode === 'idle') { state.mode = 'manual'; state.custom = true; state.adviceCm = B.rainDefaultCm; state.viewDepthM = B.rainDefaultCm / 100; }
@@ -617,7 +635,6 @@
   }
   function updateMapLayer() {
     var sc = scenarioById(state.scenario) || C.SCENARIOS[0];
-    $('#mapScenario').textContent = sc.name + ' · ' + sc.freq;
     if (!map) return;
     var src = '<a href="https://www.klimaateffectatlas.nl" target="_blank" rel="noopener">Klimaateffectatlas</a>';
     var wantWater = $('#mapWater').checked, wantGeb = $('#mapGebouwen').checked;

@@ -105,3 +105,9 @@ JS syntax: `node --check`.
 
 ## Redesign (2026-11-25)
 Designed with the Impeccable skill (PRODUCT.md, .impeccable/surfaces) and Claude Design (canvas "Waterwal redesign"). White ground, logo green (tokens.css --p-h 163), Bricolage Grotesque + Hanken Grotesk. Sections: hero (address check + door photo), #uitkomst (result + map, hidden until a check), #advies (drawing + openings + summary), waarom (two photos), zo-werkt-het (dark band), zakken, vragen, wachtlijst. All JS ids unchanged. Photos in assets/img/*.webp are AI-generated (Nano Banana, prompts embedded in assets/plates/*.png) and labelled as such on the page.
+
+## Zakkenadvies aan/uit (2026-12-14)
+De sectie "Zoveel zakken heb je nodig" (`#advies` in index.html) staat voorlopig uit.
+Weer aanzetten: zet in `assets/js/config.js` `SHOW_ADVICE: true`. Dan komen ook de knop
+"Bekijk mijn zakkenadvies", de link "Zelf een waterhoogte kiezen" en "Stuur mijn advies mee"
+op de wachtlijst vanzelf terug. De HTML, CSS en rekenregels zijn niet weggehaald.
