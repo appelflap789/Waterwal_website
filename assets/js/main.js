@@ -356,8 +356,8 @@
     var link=$('#buyBags');
     var n=usable ? computeAdvice(Math.round(d*100),[{w:Number($('#openingWidth').value)}]).total : 0;
     link.href='zakken.html'+(n?'?aantal='+n:'');
-    link.textContent=n?'Bekijk '+n+' zakken voor € '+n*B.priceEUR+'  →':'Bekijk waterzakken  →';
-    $('#estimate').textContent=n?'Voorlopige schatting voor één opening, inclusief reserve. Maten en prijs zijn nog in test.':'Richtprijs € 10 per zak';
+    link.textContent='Bekijk waterzakken →';
+    $('#estimate').textContent=n?'Voorlopige schatting voor één opening, inclusief reserve. De zakmaten zijn nog voorlopig.':'';
     box.hidden = false;
   }
 
