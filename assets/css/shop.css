@@ -1,0 +1,94 @@
+.hero--story {background:linear-gradient(#effaf3,white 85%);padding-top:clamp(36px,5vw,76px)}
+.hero--story h1 span {color:var(--primary);background:linear-gradient(transparent 78%,#d1f58a 78% 94%,transparent 94%)}
+#uitkomst {padding:40px 0 56px;background:#edf5ee}
+.location,.line,#widthRow {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.location {margin-bottom:24px}
+.location small,.product small {font-size:13px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--primary)}
+.location h2 {font-size:clamp(23px,3vw,36px);margin-top:4px}
+.location button {flex:none}
+.outcome__grid {gap:24px}
+#result,#mapCard {background:white;padding:clamp(16px,2vw,26px);border:0;border-radius:26px;box-shadow:0 6px 26px #09352907}
+.waterPanel {position:relative;isolation:isolate;overflow:hidden;background:#07483f;color:white;padding:22px 24px 54px;border-radius:18px}
+.waterPanel svg {position:absolute;bottom:-1px;left:0;width:100%;height:52px;z-index:-1}
+#resRisk {display:inline-block;background:#def6df;color:#174535;border-radius:22px;font-size:14px;font-weight:750;padding:5px 13px}
+#resRisk[data-level=hoog],#resRisk[data-level=zeerhoog]{background:#ffd9cf;color:#802417}
+.reading {font:600 clamp(18px,2vw,26px) var(--font-head);margin:8px 0}
+#resValue {font-size:clamp(42px,5vw,71px);letter-spacing:-.05em;line-height:1.12}
+#resSub {font-size:16px;color:#edfff8}
+.recommend {padding:22px 4px 0}
+.recommend h3,#mapCard h3 {font-size:clamp(22px,2vw,27px)}
+.recommend p,.product p {margin:8px 0 14px;line-height:1.48;color:var(--ink-2)}
+#widthRow,.line {font-weight:650;font-size:16px}
+#widthRow select,.line input {border:1px solid #bbcfc8;background:white;border-radius:10px;font:inherit;color:inherit;padding:8px 12px;width:110px}
+#result #buyBags {width:100%;margin:16px 0 9px;background:#cef478;color:#103d30;font-size:18px;white-space:normal;text-align:center;padding:15px 10px}
+#result #buyBags:hover {background:#bbec51}
+#estimate,#status {display:block;font-size:14px;line-height:1.4;color:#51665e}
+.is-loading .recommend {display:none}
+#mapKey {font-size:15px;margin:12px 0}
+#mapKey:before {content:'';display:inline-block;background:var(--swatch);width:13px;height:13px;border-radius:4px;margin-right:8px;box-shadow:0 0 0 1px #0002}
+#map {height:390px}
+#mapCard .maptoggles {margin:14px 0}
+.product {display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:48px 0 80px}
+.photo {margin-top:22px;background:#edf5ee;border-radius:26px;padding:8%;aspect-ratio:1;display:grid;align-items:center}
+.photo img {width:100%;mix-blend-mode:multiply}
+.product h1 {font-size:clamp(38px,5vw,66px)}
+.product fieldset {border:0;margin:20px 0;padding:0;min-width:0}
+.product legend {font-weight:700}
+.product fieldset label {display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;margin-top:6px;cursor:pointer;font-size:16px}
+.product input {accent-color:var(--primary)}
+.product b {margin-left:auto}
+.product label:has(:checked) {background:#edf6ec;border-color:var(--primary)}
+.line {margin:16px 0}
+#sum {font-size:24px}
+@media(max-width:900px){.product{grid-template-columns:1fr;gap:24px;padding-top:22px}.photo{aspect-ratio:auto;padding:16px}.photo img{max-height:230px;object-fit:contain}#map{height:290px}}
+@media(max-width:520px){.waterPanel{padding:18px 14px 48px}.location{flex-wrap:wrap}.reading{font-size:16px}#resValue{font-size:39px}#result #buyBags{font-size:16px}#result .chip{padding:9px 5px}}
+@media(min-width:901px){
+ #uitkomst{padding-top:24px}
+ .location{margin-bottom:16px}
+ .waterPanel{padding:18px 22px 44px}
+ .waterPanel svg{height:40px}
+ #map{height:360px}
+ .recommend{padding-top:16px}
+ #result,#mapCard{padding:20px}
+}
+#zo-werkt-het{padding:0}
+#zo-werkt-het .wrap{max-width:1040px}
+.how,.collection{display:grid;grid-template-columns:1fr 1fr}
+.how{grid-template-columns: .85fr 1.15fr;align-items:center;gap:clamp(24px,4vw,54px);padding:clamp(20px,3vw,36px);background:var(--bg-2);border-radius:24px}
+.how small{color:var(--primary);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700}
+.how h2{margin:8px 0;font-size:clamp(25px,2.4vw,33px);line-height:1.08}
+.how p{color:var(--ink-2);margin-top:4px;font-size:16px;line-height:1.4}
+.how a{display:inline-block;color:var(--primary);margin-top:14px;font-weight:700}
+.how ol{counter-reset:stage;list-style:none;padding:0}
+.how li{position:relative;padding-left:40px}
+.how li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.how h3{font-size:18px}
+.how li:before{counter-increment:stage;content:counter(stage);position:absolute;left:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;color:white;background:var(--primary)}
+.catalog{padding:42px 0 72px}
+.catalog h1{font-size:clamp(34px,6vw,78px);margin:28px 0 10px}
+.collection{gap:28px;margin:18px 0 36px}
+.collection a{color:inherit;text-decoration:none}
+.collection h2{font-size:clamp(22px,2.1vw,30px);margin:20px 0 8px}
+.collection span{float:right}
+.collection p{margin-bottom:14px;color:var(--ink-2)}
+.collection .photo{aspect-ratio:1.55;padding:5%;overflow:hidden}
+.collection img{height:100%;object-fit:contain;min-height:0;transition:transform .25s}
+.collection a:hover img{transform:scale(1.04)}
+.catalog aside{padding:24px;background:var(--bg-2);border-radius:16px}
+.product section{min-width:0}
+.product .line{flex-wrap:wrap}
+.product #packs label{flex-wrap:wrap}
+#cart{margin:0 0 0 auto;width:min(450px,100%);height:100dvh;max-height:none;max-width:100%;padding:28px 20px;border:0;color:var(--ink)}
+#cart::backdrop{background:#072e2566}
+#cart h2{font-size:30px;margin-bottom:28px}
+.dismiss{float:right;font-size:28px}
+#cart button:not(.btn){cursor:pointer;background:transparent;border:none}
+.cartRow{display:flex;align-items:center;gap:15px;border-block:1px solid var(--line);padding:16px 0}
+.cartRow img{width:20%}
+.cartRow b{margin-left:auto}
+.cartRow button{font-size:22px;padding:4px 10px}
+#continue{margin-top:20px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){.how,.collection{grid-template-columns:1fr}.site-header__in{gap:8px;justify-content:space-between}.brand__word{font-size:1.25rem}.site-header .btn--sm{font-size:14px;padding:10px 12px}.collection .photo{aspect-ratio:auto}}
+@media(max-width:360px){.brand__logo{display:none}}
+@media(min-width:901px) and (max-width:1000px){.nav a{padding:6px;font-size:14px}}

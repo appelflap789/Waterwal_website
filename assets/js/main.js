@@ -261,7 +261,7 @@
 
     geocode().then(function (place) {
       if (!place.vbo || !place.postcode) throw fail('noAddr');
-      state.address = place.name; state.postcode = place.postcode; state.coords = place.coords;
+      $('#mapCard h3').textContent='Water rond je huis'; state.address = place.name; state.postcode = place.postcode; state.coords = place.coords;
       input.value = place.name;
       showResultLoading();
       return loadShard(place.postcode.slice(0, 4)).then(function (recs) {
@@ -335,8 +335,6 @@
     resultEl.classList.add('is-loading');
   }
 
-  // Oordeel voor het gekozen gebouw en de gekozen bui, in de FCAB-kleur van de kaart.
-  var COLOR_WORD = { 1: 'grijs', 2: 'wit', 3: 'lichtroze', 4: 'roze', 5: 'rood', 6: 'donkerrood', 7: 'donkerrood' };
   function renderVerdict() {
     var sc = scenarioById(state.scenario);
     var k = state.klasse[sc.id] || 1;
@@ -344,35 +342,26 @@
     var d = state.risk[sc.id];
     var box = $('#resRisk');
     box.setAttribute('data-level', K.level);
-    var label;
-    if (k === 1) label = 'Geen gegevens voor je gebouw';
-    else if (k === 2) label = 'Geen hinderlijk water tegen je gebouw';
-    else label = K.name + ': ' + K.range + ' water tegen je gebouw';
-    $('#resRiskLabel').textContent = label;
     var bron = sc.id === 'r70' && !state.fcabOfficial
       ? 'berekend volgens de FCAB-methode (dit gebouw staat niet in de FCAB-kaart)' : sc.bron;
     $('#resBron').textContent = 'Kleur van je gebouw: ' + bron + '.';
-    var text, sewer;
-    if (k === 1) {
-      text = 'Voor dit gebouw is geen waterdiepte bekend.';
-      sewer = 'Let op: ook zonder water op straat kan rioolwater via je wc, douche of afvoerputje naar binnen lopen.';
-    } else if (k === 2) {
-      text = 'Op de kaart kleurt je huis wit. Van buiten krijg je bij deze bui waarschijnlijk geen last van wateroverlast.';
-      sewer = 'Maar ook dan kan rioolwater via je wc, douche of afvoerputje naar binnen lopen als het riool de regen niet aankan.';
-    } else {
-      text = 'Op de kaart kleurt je huis ' + COLOR_WORD[k] + '. Je kunt bij deze bui last krijgen van wateroverlast.';
-      sewer = 'En niet alleen via de deur: als het riool de regen niet aankan, kan rioolwater ook via je wc, douche of afvoerputje naar binnen lopen.';
-    }
-    $('#resRiskText').textContent = text;
-    $('#resSewer').textContent = sewer;
-    var fit = null;
-    if (d != null && d * 100 <= B.helpLimitCm) fit = 'Zakken kunnen helpen: water van ' + fmtDepth(d) + ' houd je met een stapel zakken voor de deur buiten.';
-    else if (d != null) fit = 'Zo hoog keren zakken het water niet meer volledig.' + (SHOW_ADVICE ? ' Lees het advies hieronder.' : '');
-    $('#resFit').hidden = !fit;
-    if (fit) $('#resFit').textContent = fit;
+    var usable = k > 2 && d != null && d*100 <= B.helpLimitCm;
+    var high = d != null && d*100 > B.helpLimitCm;
+    $('#resRiskLabel').textContent = k < 3 ? K.name === 'Geen' ? 'Geen hinder verwacht' : 'Onbekend' : 'Risico: ' + K.name.toLowerCase();
+    $('#mapKey').style.setProperty('--swatch',K.color);
+    $('#mapKey').textContent = k===1 ? 'Geen gegevens voor dit gebouw' : 'Jouw gebouw · ' + K.range + ' tegen de gevel';
+    $('#widthRow').hidden = !usable;
+    $('#nextTitle').textContent = high ? 'Meer nodig dan zakken' : usable ? 'Wat heb je nodig voor je deur?' : 'Wat kun je doen?';
+    $('#nextText').textContent = high ? 'Bij deze hoogte zijn waterzakken alleen onvoldoende. Vraag een specialist om advies over je woning.' : usable ? 'Meet de opening tussen de kozijnen. Met waterzakken kun je een tijdelijke dam voor de deur maken.' : k===1 ? 'Voor dit gebouw kunnen we geen aantal zakken inschatten.' : 'Bij deze bui is er geen aanleiding om op basis van de kaart zakken te kopen.';
+    var link=$('#buyBags');
+    var n=usable ? computeAdvice(Math.round(d*100),[{w:Number($('#openingWidth').value)}]).total : 0;
+    link.href='zakken.html'+(n?'?aantal='+n:'');
+    link.textContent=n?'Bekijk '+n+' zakken voor € '+n*B.priceEUR+'  →':'Bekijk waterzakken  →';
+    $('#estimate').textContent=n?'Voorlopige schatting voor één opening, inclusief reserve. Maten en prijs zijn nog in test.':'Richtprijs € 10 per zak';
     box.hidden = false;
   }
 
+  $('#openingWidth').onchange=renderVerdict;
   function showResult() {
     resultEl.classList.remove('is-loading');
     resultEl.hidden = false;
@@ -412,7 +401,7 @@
     var sc = scenarioById(state.scenario);
     var d = state.risk[state.scenario];
     $('#resAddr').textContent = state.address;
-    if (d == null) {
+    if (state.klasse[sc.id]===1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent='Geen gebouwgegevens bij deze bui.'; } else if (d == null) {
       $('#resPre').textContent = ''; $('#resValue').textContent = 'Droog'; $('#resPost').textContent = '';
       $('#resSub').textContent = 'Bij ' + sc.when + ' staat er geen hinderlijk water tegen je gevel.';
     } else {
@@ -631,7 +620,7 @@
       }
       updateMapLayer();
       setTimeout(function () { map.invalidateSize(); }, 60);
-    }).catch(function () { $('#mapCard').hidden = true; });
+    }).catch(function () { $('#map').textContent='Kaart tijdelijk niet beschikbaar.'; });
   }
   function updateMapLayer() {
     var sc = scenarioById(state.scenario) || C.SCENARIOS[0];
@@ -773,5 +762,11 @@
     },
     replayBags: function () { bagsKey = ''; renderScene(); },
   };
+  if (params.has('voorbeeld') && !params.has('adres')) {
+    state.address='Voorbeeld · Utrecht'; state.coords={lat:52.0907,lon:5.1214};
+    showResultLoading();state.mode='result';state.klasse={r70:6,r90:7};state.risk={r70:.24,r90:.37};
+    $('#mapCard h3').textContent='Voorbeeldkaart · fictieve uitslag';
+    showResult();
+  }
   if (params.has('tune')) document.body.appendChild(el('script', { src: 'assets/js/tune.js' }));
 })();
