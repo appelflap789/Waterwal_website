@@ -10,7 +10,7 @@
   <meta property="og:description" content="Bekijk waterabsorberende zakken met en zonder handvatten. Vergelijk uitvoeringen en pakketten.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
-  <meta property="og:image" content="assets/img/hero-deur.webp">
+  <meta property="og:image" content="assets/img/zak-zwart.webp">
   <link rel="icon" href="assets/img/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/store.css">
 </head>
 <body>
   <a class="skip" href="#winkel">Naar de inhoud</a>
@@ -38,31 +39,35 @@
     </div>
   </header>
 
-  <main id="winkel" class="wrap product">
-<section><div class="line"><a class="link" href="waterproducten.html">← Alle waterproducten</a><button class="link" id="openCart">Winkelwagen (0)</button></div>
-<div class="photo"><img id="photo" src="assets/img/zak-zwart.webp" alt="Zwarte zakken met handvatten"></div>
-</section>
-<section>
-<small>Waterwal · Voor deur en garage</small>
-<h1>Waterzakken</h1><strong>€ 10 per zak · richtprijs</strong>
-<p>Bewaar ze plat en leg ze bij de deur als er een zware bui aankomt. In zoet water zwellen ze in 3 tot 4 minuten op. Voor eenmalig gebruik.</p>
+  <main class="store" id="winkel"><div class="trail"><a href="waterproducten.html">← Alle waterproducten</a><button id="openCart">Winkelwagen (0)</button></div>
+<div class="detail">
+<section aria-label="Productfoto’s">
+<div class="stage"><img id="photo" src="assets/img/zak-zwart.webp" alt="Zwarte waterzak"></div>
+<div class="thumbs">
+<button type="button" aria-label="Gekozen waterzak" aria-pressed="true"><img src="assets/img/zak-zwart.webp" alt=""></button>
+<button type="button" aria-label="Opbergen in de gangkast" aria-pressed="false"><img src="assets/img/opslag-1.png" alt=""></button>
+</div></section>
+<section class="options">
+<h1>Waterzakken</h1>
+<p>Plat in de kast, klaar voor een flinke bui. De zakken zwellen in 3 tot 4 minuten op in zoet water.</p>
 <form id="order">
-<fieldset><legend>Kies je uitvoering</legend>
-<label><input name="color" type="radio" value="zwart" checked>Zwart · met handvatten</label>
-<label><input name="color" type="radio" value="wit">Wit · zonder handvatten</label></fieldset>
-<fieldset id="packs"><legend>Kies je pakket</legend></fieldset>
-<label class="line">Aantal zakken<input type="number" id="qty" value="6" min="1" required></label>
-<div class="line">Richtprijs · € 10 per zak <strong id="sum" aria-live="polite"></strong></div>
+<fieldset><legend>Uitvoering</legend>
+<label><input name="color" type="radio" value="zwart" checked><i></i><span>Zwart<small>Met handvatten</small></span></label>
+<label><input name="color" type="radio" value="wit"><i></i><span>Wit<small>Zonder handvatten</small></span></label></fieldset>
+<fieldset id="packs"><legend>Kies je pakket <small>€ 10 per zak</small></legend></fieldset>
+<div class="bill"><label for="qty">Aantal zakken</label><div class="counter"><button type="button" aria-label="Eén minder">−</button><input id="qty" type="number" min="1" value="6" required><button type="button" aria-label="Eén meer">+</button></div></div>
+<div class="bill">Totaal <strong id="sum" aria-live="polite"></strong></div>
 <button class="btn btn--primary btn--block">In winkelwagen →</button>
-<p id="status" role="status">Testversie · Je betaalt niets en er wordt niets verzonden.</p>
-<a class="link" href="index.html#wachtlijst">Mail me zodra de verkoop start</a>
+<p id="status">Proefwinkel · Richtprijzen, geen betaling of verzending.</p>
 </form>
-</section></main>
-<dialog id="cart" aria-labelledby="cartTitle">
+<details><summary>Gebruik en bewaren</summary>Bewaar de zakken droog in de verpakking. Leg ze voor je deur en giet er zoet water over. De zakken zijn voor eenmalig gebruik.</details>
+<details><summary>Hoeveel zakken heb ik nodig?</summary>Bekijk een voorlopige schatting voor je deur via de <a href="index.html#check">adrescheck</a>.</details>
+<a class="link" href="index.html#wachtlijst">Mail me zodra de verkoop start</a>
+</section></div></main><dialog id="cart" aria-labelledby="cartTitle">
 <form method="dialog"><button class="dismiss" aria-label="Sluiten">×</button></form>
 <h2 id="cartTitle">Winkelwagen</h2>
 <div id="items"></div>
-<div class="line">Subtotaal <strong id="subtotal"></strong></div>
+<div class="bill">Subtotaal <strong id="subtotal"></strong></div>
 <p id="message" role="status">Proefversie · Geen betaling of verzending.</p>
 <button class="btn btn--primary btn--block" id="finish">Plaats proefbestelling →</button>
 <button class="link" id="continue">Verder winkelen</button>

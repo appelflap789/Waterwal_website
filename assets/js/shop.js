@@ -1,25 +1,42 @@
-
-const q=s=>document.querySelector(s), qty=q('#qty'), n=Number(new URLSearchParams(location.search).get('aantal'));
-if(new URLSearchParams(location.search).get('kleur')==='wit') q('[value=wit]').checked=true;
-const initial=Number.isInteger(n)&&n>0&&n<=500?n:0;
-for(const x of new Set([initial,6,12,24])){
- if(!x)continue;
- const l=document.createElement('label');
- l.innerHTML='<input name="pack" type="radio" value="'+x+'">'+(initial===x?'Jouw schatting · ':'')+x+' zakken <b>€ '+x*10+'</b>';
- q('#packs').append(l);
+const q=s=>document.querySelector(s);
+const qty=q('#qty');
+if(qty){
+ const params=new URLSearchParams(location.search);
+ if(params.get('kleur')==='wit') q('[value=wit]').checked=true;
+ const n=Number(params.get('aantal'));
+ const initial=Number.isInteger(n)&&n>0&&n<=500?n:0;
+ for(const x of new Set([initial,6,12,24])){
+  if(!x)continue;
+  const label=document.createElement('label');
+  label.innerHTML='<input name="pack" type="radio" value="'+x+'"><span>'+x+' zakken</span><small>€ '+x*10+'</small>';
+  q('#packs').append(label);
+ }
+ if(initial){
+  q('#packs').classList.add('estimate');
+  q('#packs label').append(' · advies');
+ }
+ const thumbs=[...document.querySelectorAll('.thumbs button')];
+ function view(i){
+  thumbs.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+  q('#photo').src=thumbs[i].firstElementChild.src;
+  q('#photo').alt=i?thumbs[i].ariaLabel:q('[name=color]:checked').parentNode.innerText;
+  q('#photo').classList.toggle('scene',i!==0);
+ }
+ thumbs.forEach((btn,i)=>btn.onclick=()=>view(i));
+ qty.value=initial||6;
+ function update(e){
+  if(e?.target.name==='pack')qty.value=e.target.value;
+  for(const r of document.querySelectorAll('[name=pack]'))r.checked=r.value===qty.value;
+  q('#sum').textContent=qty.validity.valid?'€ '+qty.valueAsNumber*10:'—';
+  if(!e||e.target.name==='color'){
+   q('.thumbs img').src='assets/img/zak-'+q('[name=color]:checked').value+'.webp';
+   view(0);
+  }
+ }
+ document.querySelectorAll('.counter button').forEach((btn,i)=>btn.onclick=()=>{i?qty.stepUp():qty.stepDown();update()});
+ update();
+ q('#order').oninput=update;
 }
-qty.value=initial||6;
-function update(e){
- if(e?.target.name==='pack')qty.value=e.target.value;
- for(const r of document.querySelectorAll('[name=pack]'))r.checked=r.value===qty.value;
- q('#sum').textContent=qty.validity.valid?'€ '+qty.valueAsNumber*10:'—';
- const color=q('[name=color]:checked');
- q('#photo').src='assets/img/zak-'+color.value+'.webp';
- q('#photo').alt=color.parentNode.textContent;
- q('#status').textContent='Testversie · Je betaalt niets en er wordt niets verzonden.';
-}
-update();
-q('#order').oninput=update;
 const cart=q('#cart'), counts={zwart:0,wit:0};
 try {
  const saved=JSON.parse(sessionStorage.getItem('waterwalCart'));
@@ -45,7 +62,7 @@ function renderCart(success=false){
  q('#message').textContent=success?'Proefbestelling afgerond. Er is niets betaald of verzonden.':total?'Proefversie · Geen betaling of verzending.':'Je winkelwagen is leeg.';
 }
 renderCart();
-q('#order').onsubmit=e=>{
+if(q('#order')) q('#order').onsubmit=e=>{
  e.preventDefault();
  counts[q('[name=color]:checked').value]+=qty.valueAsNumber;
  renderCart();

@@ -374,7 +374,13 @@
       renderAdvice();
     }
     initMap();
-    $('#uitkomst').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    input.blur();
+    requestAnimationFrame(function () {
+      $('#uitkomst').scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        block: 'start'
+      });
+    });
   }
 
   function selectScenario(id, fromUser) {
@@ -601,6 +607,16 @@
     return window.L.tileLayer(url, { minZoom: 8, maxZoom: 19, minNativeZoom: T.minNative, maxNativeZoom: T.maxNative,
       bounds: T.bounds, zIndex: z, errorTileUrl: BLANK, attribution: attribution });
   }
+  // Keep the map next to the reading, before product advice on narrow screens.
+  var narrow = window.matchMedia('(max-width: 900px)');
+  function placeMap() {
+    var card = $('#mapCard');
+    if (narrow.matches) resultEl.insertBefore(card, $('.recommend'));
+    else $('.outcome__grid').appendChild(card);
+    if (map) requestAnimationFrame(function () { map.invalidateSize(); });
+  }
+  narrow.addEventListener('change', placeMap);
+  placeMap();
   function initMap() {
     if (!state.coords) return;
     $('#mapCard').hidden = false;
@@ -608,12 +624,11 @@
       var L = window.L;
       var ll = [state.coords.lat, state.coords.lon];
       if (!map) {
-        var touch = window.matchMedia('(pointer: coarse)').matches;
-        map = L.map('map', { scrollWheelZoom: false, dragging: !touch, zoomControl: true, attributionControl: true }).setView(ll, 17);
+        map = L.map('map', { scrollWheelZoom: false, dragging: true, touchZoom: true, doubleClickZoom: true, zoomControl: true, attributionControl: true }).setView(ll, 17);
         map.attributionControl.setPrefix(false);
         L.tileLayer(C.BASEMAP, { minZoom: 8, maxZoom: 19, maxNativeZoom: 18, attribution: 'Kaart: <a href="https://www.pdok.nl" target="_blank" rel="noopener">PDOK / Kadaster</a>' }).addTo(map);
         pin = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="map__pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), keyboard: false, zIndexOffset: 1000 }).addTo(map);
-        if (touch) map.once('click', function () { map.dragging.enable(); });
+
       } else {
         map.setView(ll, 17);
         pin.setLatLng(ll);

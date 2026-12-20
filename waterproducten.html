@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/store.css">
 </head>
 <body>
   <a class="skip" href="#winkel">Naar de inhoud</a>
@@ -38,10 +39,18 @@
     </div>
   </header>
 
-  <main id="winkel" class="wrap catalog">
-<a class="link" href="index.html">Home</a> / Waterproducten
+  <main id="winkel" class="store assortment">
+<div class="trail"><a href="index.html">← Home</a><button id="openCart">Winkelwagen (0)</button></div>
 <h1>Waterproducten</h1>
 <p>Welke waterzak past bij jou? Beide uitvoeringen zwellen in 3 tot 4 minuten op in zoet water.</p>
-<div class="collection"><a href="zakken.html?kleur=zwart"><div class="photo"><img src="assets/img/zak-zwart.webp" alt="Waterzak zwart"></div>
-<h2>Waterzak met handvatten <span>→</span></h2><p>Makkelijker te verplaatsen als de zak al vol water zit.</p><strong>€ 10 per zak</strong> · richtprijs</a><a href="zakken.html?kleur=wit"><div class="photo"><img src="assets/img/zak-wit.webp" alt="Waterzak wit"></div>
-<h2>Waterzak zonder handvatten <span>→</span></h2><p>Voor als je de zak meteen op de juiste plek legt.</p><strong>€ 10 per zak</strong> · richtprijs</a></div><aside>Hoeveel zakken heb je nodig? <a class="link" href="index.html#check">Check je adres →</a></aside></main></body></html>
+<div class="shelf"><a href="zakken.html?kleur=zwart"><div class="stage"><img src="assets/img/zak-zwart.webp" alt="Waterzak zwart"></div>
+<h2>Waterzak met handvatten <span>→</span></h2><p>Makkelijker te verplaatsen als de zak al vol water zit.</p><strong>€ 10 per zak</strong> · richtprijs</a><a href="zakken.html?kleur=wit"><div class="stage"><img src="assets/img/zak-wit.webp" alt="Waterzak wit"></div>
+<h2>Waterzak zonder handvatten <span>→</span></h2><p>Voor als je de zak meteen op de juiste plek legt.</p><strong>€ 10 per zak</strong> · richtprijs</a></div><aside>Hoeveel zakken heb je nodig? <a class="link" href="index.html#check">Check je adres →</a></aside></main><dialog id="cart" aria-labelledby="cartTitle">
+<form method="dialog"><button class="dismiss" aria-label="Sluiten">×</button></form>
+<h2 id="cartTitle">Winkelwagen</h2>
+<div id="items"></div>
+<div class="bill">Subtotaal <strong id="subtotal"></strong></div>
+<p id="message" role="status">Proefversie · Geen betaling of verzending.</p>
+<button class="btn btn--primary btn--block" id="finish">Plaats proefbestelling →</button>
+<button class="link" id="continue">Verder winkelen</button>
+</dialog><script src="assets/js/shop.js"></script></body></html>
