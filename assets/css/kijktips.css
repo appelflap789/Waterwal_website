@@ -1,0 +1,17 @@
+.filmControls{display:none}
+@media(min-width:761px) and (max-width:900px){
+ #kijktips .films{grid-template-columns:repeat(3,1fr)}
+ #kijktips .films a{display:block}
+ #kijktips .films div{aspect-ratio:16/9;margin-bottom:10px}
+}
+@media(max-width:760px){
+ .carousel .films{overflow:hidden;gap:0;touch-action:pan-y}
+ .carousel .films a{display:block;grid-area:1/1;min-width:0;padding-bottom:4px}
+ .carousel .films [inert]{visibility:hidden;pointer-events:none}
+ .carousel .films div{aspect-ratio:16/9;margin-bottom:12px}
+ .carousel .films h3{font-size:19px}
+ .carousel .films a:focus-visible{outline-offset:-3px}
+ .filmControls{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:15px}
+ .filmControls button{width:44px;height:44px;background:var(--bg-2);color:var(--primary);border:none;border-radius:24px;font-size:22px;cursor:pointer}
+ .filmControls button:last-child{width:auto;margin-left:auto;padding:0 16px;font-size:15px;font-weight:650}
+}
