@@ -193,6 +193,8 @@
   }
   input.addEventListener('input', function () {
     chosen = null;
+    suggestSeq++;
+    closeList();
     setMsg('');
     clearTimeout(debounce);
     var q = input.value.trim();
@@ -219,18 +221,25 @@
     var fl = '&fl=id,weergavenaam,centroide_ll,centroide_rd,straatnaam,huis_nlt,woonplaatsnaam,postcode,type,adresseerbaarobject_id,gemeentecode';
     var url = chosen
       ? C.PDOK_SEARCH + '/lookup?id=' + encodeURIComponent(chosen.id) + fl
-      : C.PDOK_SEARCH + '/free?q=' + encodeURIComponent(input.value.trim()) + '&fq=type:adres&rows=1' + fl;
+      : C.PDOK_SEARCH + '/free?q=' + encodeURIComponent(input.value.trim()) + '&fq=type:adres&rows=15' + fl;
     return fetchJSON(url, null, 10000).then(function (data) {
-      var doc = data.response && data.response.docs && data.response.docs[0];
-      var pt = doc && parsePoint(doc.centroide_ll);
-      if (!pt) { var e = new Error('notfound'); e.notFound = true; throw e; }
-      const key=value=>String(value).toLowerCase().replace(/[\s,.-]+/g,'');
-      const exact=[doc.weergavenaam,doc.postcode+doc.huis_nlt,doc.straatnaam+doc.huis_nlt+doc.woonplaatsnaam];
-      if(!selected && !exact.some(value=>key(value)===key(query))){
+      const docs = (data.response && data.response.docs) || [];
+      if (!docs.length) throw fail('notFound');
+      const key = value => String(value).toLowerCase().replace(/[\s,.-]+/g, '');
+      const matches = selected ? docs.filter(d => d.id === selected.id) : docs.filter(d => {
+        const street = d.straatnaam + d.huis_nlt;
+        const forms = [d.weergavenaam, street + d.woonplaatsnaam, d.woonplaatsnaam + street];
+        if (d.postcode) forms.push(d.postcode + d.huis_nlt, street + d.postcode);
+        return forms.some(value => key(value) === key(query));
+      });
+      if (matches.length !== 1) {
         input.focus();
         suggest(query);
         throw fail('confirmAddress');
       }
+      const doc = matches[0];
+      const pt = parsePoint(doc.centroide_ll);
+      if (!pt) throw fail('noData');
       return { name: doc.weergavenaam, postcode: doc.postcode || null, coords: pt, rd: parsePoint(doc.centroide_rd),
                vbo: doc.type === 'adres' ? doc.adresseerbaarobject_id || null : null, gemeente: doc.gemeentecode || null };
     });
@@ -278,7 +287,7 @@
   }
 
   async function getRecord(place) {
-    const pc=place.postcode.slice(0,4);
+    const pc=(place.postcode || '').slice(0,4);
     if(localPostcodes.has(pc)){
       const records=await loadShard(pc);
       if(records[place.vbo])return {value:records[place.vbo],national:false};
@@ -320,13 +329,21 @@
   function runCheck() {
     var q = input.value.trim();
     if (checking) return;
+    stopAlign();
+    resultEl.hidden = true;
+    $('#uitkomst').hidden = true;
+    if (q.length >= 3 && !chosen && !/\d/.test(q)) {
+      setMsg('Vul ook je straat en huisnummer in, of gebruik je postcode en huisnummer.', true);
+      input.focus();
+      return;
+    }
     if (q.length < 3) { setMsg('Vul eerst je adres in, bijvoorbeeld postcode en huisnummer.', true); input.focus(); return; }
     checking = true;
     btn.classList.add('is-loading'); btn.disabled = true;
     setMsg('We zoeken je gebouw op…');
 
     geocode().then(function (place) {
-      if (!place.vbo || !place.postcode) throw fail('noAddr');
+      if (!place.vbo) throw fail('noAddr');
       $('#mapCard h3').textContent='Water rond je huis'; state.address = place.name; state.postcode = place.postcode; state.coords = place.coords;
       input.value = place.name;
       showResultLoading();
@@ -388,6 +405,7 @@
   });
 
   function showResultLoading() {
+    $$('.mapFooter details').forEach(item => { item.open = false; });
     $('#mapCard').hidden=true;
     $('#resAddr').textContent = state.address;
     $('#resPre').textContent = ''; $('#resValue').textContent = '00 cm'; $('#resPost').textContent = '';
@@ -424,7 +442,61 @@
       : low ? 'Volgens de kaart blijft het water bij deze bui onder de 2 cm. Benieuwd hoe onze waterzakken werken?'
       : 'Voor dit gebouw kunnen we niet bepalen of waterzakken zinvol zijn.';
     $('#buyBags').textContent = low ? 'Ontdek onze waterzakken →' : 'Bekijk waterzakken →';
+    $('.mobileBags').hidden = high || k === 1;
     box.hidden = false;
+  }
+
+  const compact = window.matchMedia('(max-width: 760px)');
+  const outcome = $('#uitkomst');
+  function fitMobileMap() {
+    if (!compact.matches || outcome.hidden) return;
+    const used = $('.location').offsetHeight + $('.waterSummary').offsetHeight;
+    outcome.style.setProperty('--summary-height', used + 'px');
+  }
+  if ('ResizeObserver' in window) {
+    const fit = new ResizeObserver(fitMobileMap);
+    fit.observe($('.location'));
+    fit.observe($('.waterSummary'));
+    new ResizeObserver(() => {
+      if (map && !outcome.hidden) map.invalidateSize({animate:false});
+    }).observe($('#map'));
+  }
+  compact.addEventListener('change', () => {
+    if (compact.matches && state.scenario === 'r90' && state.risk) selectScenario('r70', false);
+    if (map) {
+      if (compact.matches) map.dragging.disable();
+      else map.dragging.enable();
+    }
+    fitMobileMap();
+  });
+
+  // Let the keyboard close before aligning the result. Stop on manual input.
+  let stopAlign = () => {};
+  function alignMobile() {
+    stopAlign();
+    const viewport = window.visualViewport;
+    let timer;
+    function align() {
+      if (!outcome.hidden && compact.matches) {
+        fitMobileMap();
+        window.scrollTo({top: window.scrollY + outcome.getBoundingClientRect().top, behavior:'instant'});
+      }
+    }
+    function settle() {
+      clearTimeout(timer);
+      timer = setTimeout(() => { align(); stopAlign(); }, 320);
+    }
+    stopAlign = () => {
+      clearTimeout(timer);
+      viewport?.removeEventListener('resize', settle);
+      window.removeEventListener('touchstart', stopAlign);
+      window.removeEventListener('wheel', stopAlign);
+    };
+    viewport?.addEventListener('resize', settle);
+    window.addEventListener('touchstart', stopAlign, {passive:true});
+    window.addEventListener('wheel', stopAlign, {passive:true});
+    align();
+    settle();
   }
 
   function showResult() {
@@ -441,6 +513,7 @@
     }
     initMap();
     input.blur();
+    if (compact.matches) return alignMobile();
     requestAnimationFrame(function () {
       $('#uitkomst').scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
@@ -683,7 +756,11 @@
       var L = window.L;
       var ll = [state.coords.lat, state.coords.lon];
       if (!map) {
-        map = L.map('map', { scrollWheelZoom: false, dragging: true, touchZoom: true, doubleClickZoom: true, zoomControl: false, attributionControl: true }).setView(ll, 17);
+        map = L.map('map', { scrollWheelZoom: false, dragging: !compact.matches, touchZoom: true, doubleClickZoom: true, zoomControl: false, attributionControl: true }).setView(ll, 17);
+        // Leaflet handles the pinch and midpoint movement. Leave single touches to the page.
+        $('#map').addEventListener('touchstart', e => {
+          if (compact.matches && e.touches.length === 2 && e.cancelable) e.preventDefault();
+        }, {passive:false});
         map.attributionControl.setPrefix(false);
         L.control.zoom({ position: 'topright' }).addTo(map);
         L.tileLayer(C.BASEMAP, { minZoom: 8, maxZoom: 19, maxNativeZoom: 18, attribution: 'Kaart: <a href="https://www.pdok.nl" target="_blank" rel="noopener">PDOK / Kadaster</a>' }).addTo(map);
@@ -708,9 +785,9 @@
     var wantWater = !state.national && $('#mapWater').checked, wantGeb = $('#mapGebouwen').checked;
     if (waterLayer && (waterUrl !== sc.water || !wantWater)) { map.removeLayer(waterLayer); waterLayer = null; }
     if (gebouwLayer && (gebouwUrl !== buildingUrl || !wantGeb)) { map.removeLayer(gebouwLayer); gebouwLayer = null; }
-    if (wantWater && !waterLayer) { waterLayer = dataLayer(sc.water, 2, 'Water: ' + src).setOpacity(0.85).addTo(map); waterUrl = sc.water; }
+    if (wantWater && !waterLayer) { waterLayer = dataLayer(sc.water, 2, compact.matches ? src : 'Water: ' + src).setOpacity(0.85).addTo(map); waterUrl = sc.water; }
     if(wantGeb && !gebouwLayer){
-      gebouwLayer=state.national ? window.L.tileLayer.wms(nationalUrl,{layers:layerName,format:'image/png',transparent:true,tileSize:512,version:'1.1.1',minZoom:16,maxZoom:19,maxNativeZoom:18,attribution:'FCAB: '+src,keepBuffer:1,updateWhenIdle:true,bounds:[[50.72,3.2],[53.55,7.3]]}) : dataLayer(sc.gebouwen,3,'Gebouwen: FCAB, '+src);
+      gebouwLayer=state.national ? window.L.tileLayer.wms(nationalUrl,{layers:layerName,format:'image/png',transparent:true,tileSize:512,version:'1.1.1',minZoom:16,maxZoom:19,maxNativeZoom:18,attribution:'FCAB: '+src,keepBuffer:1,updateWhenIdle:true,bounds:[[50.72,3.2],[53.55,7.3]]}) : dataLayer(sc.gebouwen,3,compact.matches ? src : 'Gebouwen: FCAB, '+src);
       if(state.national)gebouwLayer.on('tileerror',function(){
         if(this===gebouwLayer)$('#mapExplanation').textContent='Niet alle gebouwkleuren konden worden geladen.';
       });
