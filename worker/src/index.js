@@ -8,7 +8,7 @@
  *   BREVO_API_KEY            (verplicht voor /subscribe)
  *   BREVO_LIST_ID            (verplicht voor /subscribe, getal)
  *   BREVO_DOI_TEMPLATE_ID    (optioneel: template voor double opt-in; zonder = direct op de lijst)
- *   BREVO_REDIRECT_URL       (optioneel, standaard https://waterwal.eu/?bevestigd=1)
+ *   BREVO_REDIRECT_URL       (optioneel, standaard https://waterwal.nl/?bevestigd=1)
  */
 
 const LIWO_WMS = 'https://basisinformatie-overstromingen.nl/liwo/geoserver/wms';
@@ -35,7 +35,7 @@ const CHANCE_LAYERS = [
 ];
 
 const ALLOWED_ORIGINS = [
-  /^https:\/\/(www\.)?waterwal\.eu$/,
+  /^https:\/\/(www\.)?waterwal\.(eu|nl)$/,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
 ];
 
@@ -229,7 +229,7 @@ async function handleSubscribe(request, env) {
         attributes,
         includeListIds: [listId],
         templateId: Number(env.BREVO_DOI_TEMPLATE_ID),
-        redirectionUrl: env.BREVO_REDIRECT_URL || 'https://waterwal.eu/?bevestigd=1',
+        redirectionUrl: env.BREVO_REDIRECT_URL || 'https://waterwal.nl/?bevestigd=1',
       }
     : { email, attributes, listIds: [listId], updateEnabled: true };
 

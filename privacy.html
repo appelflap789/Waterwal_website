@@ -3,27 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacyverklaring · Waterwal</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a4a66'/%3E%3Cpath d='M5 19q3.7-5 7.3 0t7.4 0 7.3 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Waterwal · Privacyverklaring</title>
+  <meta name="description" content="Lees hoe Waterwal omgaat met je gegevens.">
+  <meta name="theme-color" content="#0b5943">
+  <meta property="og:title" content="Privacyverklaring">
+  <meta property="og:description" content="Lees hoe Waterwal omgaat met je gegevens.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="assets/img/hero-deur.webp">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/store.css">
+  <link rel="stylesheet" href="assets/css/service.css">
 </head>
 <body>
-  <header class="site-header is-stuck">
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+
+  <header class="site-header" id="siteHeader">
     <div class="wrap site-header__in">
-      <a class="brand" href="index.html" aria-label="Waterwal, naar de homepage">
+      <a class="brand" href="index.html" aria-label="Waterwal home">
+        <span class="brand__logo" aria-hidden="true"><img src="assets/img/logo.png" width="256" height="256" alt=""></span>
         <span class="brand__word">Waterwal</span>
-        <svg class="brand__wave" viewBox="0 0 96 8" aria-hidden="true"><path d="M1 5q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0 10 0" /></svg>
       </a>
-      <a class="btn btn--primary btn--sm" href="index.html#check">Check je adres</a>
+      <nav class="nav" aria-label="Hoofdmenu">
+        <a href="index.html#check">Check je adres</a>
+        <a href="index.html#zo-werkt-het">Zo werkt het</a>
+        <a href="index.html#vragen">Vragen</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="waterproducten.html">Waterproducten</a>
     </div>
   </header>
 
-  <main class="prose">
+
+
+  <main id="inhoud" class="prose">
     <div class="wrap wrap--narrow">
       <h1>Privacyverklaring</h1>
       <p>Waterwal verzamelt zo min mogelijk. Hieronder staat wat we wel en niet bewaren.</p>
@@ -32,37 +51,30 @@
       <p>Als je een adres invult, zoekt je browser dat adres op bij PDOK, de kaartdienst van de Nederlandse overheid. Buiten de bestaande Utrechtse dekking vragen we de gebouwkoppeling bij PDOK op met een klein zoekgebied rond je adres. Je browser vraagt de gebouwscore en kaartbeelden op bij de kaartdienst van de Klimaateffectatlas (Sogelink). Deze ontvangt de locatie, het kaartgebied en je IP-adres. De controle van de gebouwcode gebeurt in je browser.</p>
 
       <h2>De wachtlijst</h2>
-      <p>Zet je jezelf op de wachtlijst, dan bewaren we:</p>
-      <ul>
-        <li>je e-mailadres;</li>
-        <li>als je dat aanvinkt: je postcode (zonder huisnummer), het aantal zakken uit je advies, de gekozen kleur en het gekozen scenario.</li>
-      </ul>
-      <p>We gebruiken dit alleen om je te mailen wanneer de verkoop start, en om in te schatten hoeveel zakken we moeten inkopen. De gegevens staan bij Brevo, onze dienst voor e-mail, op servers in de Europese Unie.</p>
-
-      <h2>Uitschrijven en verwijderen</h2>
-      <p>In elke mail staat een link om je uit te schrijven. Wil je dat we je gegevens verwijderen of wil je ze inzien? Mail naar <span class="todo">[contactadres invullen]</span>.</p>
+      <p>Met je toestemming gebruiken we je e-mailadres om je te informeren als de verkoop begint. De aanmelding loopt via Cloudflare en onze e-maildienst Brevo. Je kunt je toestemming intrekken door ons te mailen.</p>
+      <h2>Contact en privacyverzoeken</h2>
+      <p>We gebruiken je e-mailadres en bericht om je vraag te beantwoorden. Wil je je gegevens inzien, aanpassen of laten verwijderen? Mail Waterwal via <a href="mailto:info@waterwal.nl">info@waterwal.nl</a>.</p>
+      <h2>Winkelwagen</h2>
+      <p>Je proefwinkelwagen blijft in het tijdelijke geheugen van je browsertabblad (sessionStorage). Je plaatst geen echte bestelling.</p>
 
       <h2>Cookies</h2>
       <p>Deze site plaatst geen volgcookies en gebruikt geen advertentienetwerken. De lettertypen komen van Google Fonts en de kaart van PDOK. Die partijen zien daarbij je IP-adres, zoals bij elk bezoek aan een website.</p>
 
-      <h2>Wie zijn wij</h2>
-      <p><span class="todo">[bedrijfsnaam, KvK-nummer en contactadres invullen]</span></p>
-
-      <p class="fineprint" style="margin-top:40px">Laatst bijgewerkt: november 2026.</p>
     </div>
   </main>
 
-  <footer class="site-footer">
+    <footer class="site-footer">
     <div class="wrap site-footer__in">
       <div>
         <p class="brand brand--footer"><span class="brand__word">Waterwal</span></p>
-        <p>Waterabsorberende zakken tegen wateroverlast.</p>
+        <p><a href="mailto:info@waterwal.nl">info@waterwal.nl</a></p>
       </div>
-      <div>
-        <p><a href="index.html">Home</a></p>
-        <p><a href="index.html#wachtlijst">Wachtlijst</a></p>
-      </div>
+      <nav class="serviceLinks" aria-label="Service">
+        <a href="contact.html">Contact</a>
+        <a href="index.html#vragen">Veelgestelde vragen</a>
+        <a href="privacy.html">Privacyverklaring</a>
+        <a href="index.html#wachtlijst">Wachtlijst</a>
+      </nav>
     </div>
   </footer>
-</body>
-</html>
+</body></html>

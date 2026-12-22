@@ -58,7 +58,13 @@
 .how small{color:var(--primary);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700}
 .how h2{margin:8px 0;font-size:clamp(25px,2.4vw,33px);line-height:1.08}
 .how p{color:var(--ink-2);margin-top:4px;font-size:16px;line-height:1.4}
-.how a{display:inline-block;color:var(--primary);margin-top:14px;font-weight:700}
+.catalogLink{display:flex;align-items:center;justify-content:center;gap:24px;max-width:1040px;padding:clamp(24px,4vw,48px) 0;scroll-margin-top:38vh}
+.catalogLink::before,.catalogLink::after{content:"";flex:1;height:1px;background:var(--line)}
+.catalogLink a{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:12px 13px 12px 25px;background:#07483f;color:white;font:700 18px var(--font-body);border-radius:40px;text-decoration:none;box-shadow:0 6px 16px #07483f1a}
+.catalogLink a:hover{background:#09604f}
+.catalogLink a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.catalogLink svg{flex:none}
+@media(max-width:520px){.catalogLink{gap:0}.catalogLink a{width:100%;justify-content:space-between;font-size:17px}}
 .how ol{counter-reset:stage;list-style:none;padding:0}
 .how li{position:relative;padding-left:40px}
 .how li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}

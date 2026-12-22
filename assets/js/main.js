@@ -416,18 +416,17 @@
     $('#resRiskLabel').textContent = k < 3 ? K.name === 'Geen' ? 'Geen hinder verwacht' : 'Onbekend' : 'Risico: ' + K.name.toLowerCase();
     $('#mapKey').style.setProperty('--swatch',K.color);
     $('#mapKey').textContent = k===1 ? 'Geen gegevens voor dit gebouw' : 'Jouw gebouw · ' + K.range + ' tegen de gevel';
-    $('#widthRow').hidden = !usable;
-    $('#nextTitle').textContent = high ? 'Meer nodig dan zakken' : usable ? 'Wat heb je nodig voor je deur?' : 'Wat kun je doen?';
-    $('#nextText').textContent = high ? 'Bij deze hoogte zijn waterzakken alleen onvoldoende. Vraag een specialist om advies over je woning.' : usable ? 'Meet de opening tussen de kozijnen. Met waterzakken kun je een tijdelijke dam voor de deur maken.' : k===1 ? 'Voor dit gebouw kunnen we geen aantal zakken inschatten.' : 'Bij deze bui is er geen aanleiding om op basis van de kaart zakken te kopen.';
-    var link=$('#buyBags');
-    var n=usable ? computeAdvice(Math.round(d*100),[{w:Number($('#openingWidth').value)}]).total : 0;
-    link.href='zakken.html'+(n?'?aantal='+n:'');
-    link.textContent='Bekijk waterzakken →';
-    $('#estimate').textContent=n?'Voorlopige schatting voor één opening, inclusief reserve. De zakmaten zijn nog voorlopig.':'';
+    const low = k === 2;
+    $('#nextTitle').textContent = high ? 'Meer nodig dan zakken' : usable ? 'Bescherm je voordeur tegen regenwater' : low ? 'Goed nieuws voor jouw adres' : 'Onvoldoende gegevens';
+    $('#nextText').textContent = high
+      ? 'Bij deze hoogte zijn waterzakken alleen onvoldoende. Vraag een specialist om advies over je woning.'
+      : usable ? 'Komt het water boven je drempel? Met waterzakken kun je een tijdelijke dam voor je deur maken.'
+      : low ? 'Volgens de kaart blijft het water bij deze bui onder de 2 cm. Benieuwd hoe onze waterzakken werken?'
+      : 'Voor dit gebouw kunnen we niet bepalen of waterzakken zinvol zijn.';
+    $('#buyBags').textContent = low ? 'Ontdek onze waterzakken →' : 'Bekijk waterzakken →';
     box.hidden = false;
   }
 
-  $('#openingWidth').onchange=renderVerdict;
   function showResult() {
     $('#chips').inert=false;
     resultEl.classList.remove('is-loading');

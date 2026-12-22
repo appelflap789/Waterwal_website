@@ -28,15 +28,12 @@
 #result #mapKey,#result #mapCard .maptoggles,.mapFooter details{margin:0;padding:0;font-size:14px;border:0}
 #result #mapKey{margin-right:auto}
 .mapFooter details[open]{order:4;flex-basis:100%}
-#result .recommend{padding:20px 24px;display:grid;grid-template-columns:1fr auto auto;gap:6px 26px;align-items:center}
+#result .recommend{padding:20px 24px;display:grid;grid-template-columns:1fr auto;gap:6px 26px;align-items:center}
 .recommend p{grid-column:1;margin:0;font-size:15px;max-width:56ch}
-#widthRow{grid-column:2;grid-row:1/3;flex-direction:column;gap:3px;font-size:14px}
-#result #buyBags{grid-column:3;grid-row:1/3;margin:0;padding:16px 22px}
-#estimate{grid-column:1/-1;font-size:13px}
+#result #buyBags{grid-column:2;grid-row:1/3;margin:0;padding:16px 22px}
 @media(max-width:950px){
  .mapFooter{gap:12px}
  #result .recommend{display:flex;flex-direction:column;align-items:stretch;gap:12px}
- #widthRow{flex-direction:row}
 }
 @media(max-width:760px){
  #uitkomst{padding-top:12px}

@@ -3,17 +3,10 @@ const qty=q('#qty');
 if(qty){
  const params=new URLSearchParams(location.search);
  if(params.get('kleur')==='wit') q('[value=wit]').checked=true;
- const n=Number(params.get('aantal'));
- const initial=Number.isInteger(n)&&n>0&&n<=500?n:0;
- for(const x of new Set([initial,6,12,24])){
-  if(!x)continue;
+ for(const x of [6,12,24]){
   const label=document.createElement('label');
   label.innerHTML='<input name="pack" type="radio" value="'+x+'"><span>'+x+' zakken</span><small>€ '+x*10+'</small>';
   q('#packs').append(label);
- }
- if(initial){
-  q('#packs').classList.add('estimate');
-  q('#packs label').append(' · advies');
  }
  const thumbs=[...document.querySelectorAll('.thumbs button')];
  function view(i){
@@ -23,7 +16,7 @@ if(qty){
   q('#photo').classList.toggle('scene',i!==0);
  }
  thumbs.forEach((btn,i)=>btn.onclick=()=>view(i));
- qty.value=initial||6;
+ qty.value=6;
  function update(e){
   if(e?.target.name==='pack')qty.value=e.target.value;
   for(const r of document.querySelectorAll('[name=pack]'))r.checked=r.value===qty.value;

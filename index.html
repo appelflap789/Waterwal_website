@@ -17,11 +17,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/shop.css">
+  <link rel="stylesheet" href="assets/css/shop.css?v=cta">
 <link rel="stylesheet" href="assets/css/store.css">
   <link rel="stylesheet" href="assets/css/kijktips.css">
-  <link rel="stylesheet" href="assets/css/watercheck.css">
-<style>#nationalNotice{color:white;max-width:295px;font-size:15px;line-height:1.35;padding:10px 0}#nationalNotice strong{color:#cef478}#chips[hidden]{display:none!important}</style></head>
+  <link rel="stylesheet" href="assets/css/watercheck.css?v=2">
+<style>#nationalNotice{color:white;max-width:295px;font-size:15px;line-height:1.35;padding:10px 0}#nationalNotice strong{color:#cef478}#chips[hidden]{display:none!important}</style>
+  <link rel="stylesheet" href="assets/css/service.css">
+</head>
 <body>
   <a class="skip" href="#check">Naar de adrescheck</a>
 
@@ -34,8 +36,8 @@
       <nav class="nav" aria-label="Hoofdmenu">
         <a href="#check">Check je adres</a>
         <a href="#zo-werkt-het">Zo werkt het</a>
-        <a href="#zakken">De zakken</a>
         <a href="#vragen">Vragen</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <a class="btn btn--primary btn--sm" href="waterproducten.html">Waterproducten</a>
     </div>
@@ -143,9 +145,7 @@
           </div>
           <div class="recommend">
             <h3 id="nextTitle"></h3><p id="nextText"></p>
-            <label id="widthRow">Breedte van je deur <select id="openingWidth"><option value="90">90 cm</option><option value="110">110 cm</option><option value="160">160 cm</option><option value="240">240 cm</option></select></label>
             <a id="buyBags" class="btn" href="zakken.html"></a>
-            <small id="estimate"></small>
           </div>
           <a class="btn btn--primary" href="#advies" id="toAdvice">Bekijk mijn zakkenadvies <span aria-hidden="true">↓</span></a>
         </div>
@@ -321,7 +321,7 @@
               <ul class="list list--plus">
                 <li>Eén plat vacuümpak, past op een plank of onder het bed</li>
                 <li>Geen zand en geen schep: water doet het werk</li>
-                <li>In 3 tot 4 minuten opgezwollen tot een dam</li>
+                <li>In 3 tot 4 minuten opgezwollen</li>
               </ul>
             </figcaption>
           </figure>
@@ -336,7 +336,6 @@
           <div><small>Zo werkt Waterwal</small>
             <h2>De zakken vullen zich met water.</h2>
             <p>Je hebt geen zand of schep nodig. De korrels in de zak nemen in 3 tot 4 minuten zoet water op.</p>
-            <a href="waterproducten.html">Bekijk de waterzakken →</a>
           </div>
           <ol>
             <li><h3>Bewaar ze droog</h3><p>Laat de zakken tot gebruik in de verpakking.</p></li>
@@ -346,39 +345,14 @@
       </div>
     </section>
 
-    <!-- ───────────── De zakken ───────────── -->
-    <section class="section" id="zakken">
-      <div class="wrap bags">
-        <div class="bags__show reveal" id="bagShow">
-          <div class="bags__frame">
-            <img class="is-on" src="assets/img/zak-zwart.webp" width="3000" height="2094" loading="lazy" alt="Zwarte Waterwal-zakken met handvatten, plat en vacuüm verpakt">
-            <img src="assets/img/zak-wit.webp" width="3000" height="2001" loading="lazy" alt="Witte Waterwal-zakken zonder handvatten, plat en vacuüm verpakt">
-          </div>
-          <div class="bags__switch" role="group" aria-label="Bekijk een uitvoering">
-            <button type="button" aria-pressed="true"><i class="dot dot--zwart" aria-hidden="true"></i>Zwart, met handvatten</button>
-            <button type="button" aria-pressed="false"><i class="dot dot--wit" aria-hidden="true"></i>Wit, zonder handvatten</button>
-          </div>
-        </div>
-        <div class="bags__body">
-          <h2>Twee uitvoeringen, één prijs</h2>
-          <a class="btn btn--primary" href="zakken.html">Bekijk pakketten →</a>
-          <p class="bags__price"><strong>€ 10</strong> per zak</p>
-          <p class="lede">Beide zakken zijn gevuld met dezelfde waterabsorberende korrels. Het verschil zit in de handvatten.</p>
-          <div class="bags__types">
-            <p><i class="dot dot--zwart" aria-hidden="true"></i><span><strong>Zwart, met handvatten.</strong> Een volgezogen zak is zwaar. Met de handvatten til en verleg je hem makkelijker, en zwart valt minder op voor de deur.</span></p>
-            <p><i class="dot dot--wit" aria-hidden="true"></i><span><strong>Wit, zonder handvatten.</strong> Dezelfde zak, prima als je hem droog neerlegt op de plek waar hij moet blijven liggen.</span></p>
-          </div>
-          <dl class="specs">
-            <div><dt>Buitenkant</dt><dd>Niet-geweven stof</dd></div>
-            <div><dt>Vulling</dt><dd>Superabsorberend polymeer (natriumpolyacrylaat)</dd></div>
-            <div><dt>Zweltijd</dt><dd>3 tot 4 minuten in zoet water</dd></div>
-            <div><dt>Veiligheid</dt><dd>Stof en vulling zijn niet giftig</dd></div>
-            <div><dt>Verpakking</dt><dd>Vacuüm, plat op te bergen</dd></div>
-            <div><dt>Gebruik</dt><dd>Eenmalig</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
+    <div id="zakken" class="wrap catalogLink">
+      <a href="waterproducten.html">Bekijk onze producten
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="16" fill="#cef478"/>
+          <path d="M9 16h14m-6-6 6 6-6 6" fill="none" stroke="#07483f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
 
     <!-- ───────────── Vragen ───────────── -->
     <section class="section section--alt" id="vragen">
@@ -409,7 +383,7 @@
           </details>
           <details>
             <summary>Mijn gebouw is wit. Heb ik dan niets nodig?</summary>
-            <p>Bij deze buien blijft er volgens de berekening weinig water tegen je gevel staan. Dat zegt niets over rivieren, meren of zee; kijk daarvoor op overstroomik.nl. Staat er bij jou weleens water tegen de drempel na een zware bui, dan zijn een paar zakken in de kast een goedkope verzekering.</p>
+            <p>Bij deze buien blijft er volgens de berekening weinig water tegen je gevel staan. Dat zegt niets over rivieren, meren of zee; kijk daarvoor op overstroomik.nl. Staat er bij jou weleens water tegen de drempel na een zware bui, dan kunnen waterzakken helpen om regenwater buiten te houden.</p>
           </details>
           <details>
             <summary>Wat doe ik met de zakken na gebruik?</summary>
@@ -470,18 +444,20 @@
     <div class="wrap site-footer__in">
       <div>
         <p class="brand brand--footer"><span class="brand__word">Waterwal</span></p>
-        <p>Waterabsorberende zakken tegen wateroverlast.</p>
+        <p><a href="mailto:info@waterwal.nl">info@waterwal.nl</a></p>
       </div>
-      <div>
-        <p><a href="privacy.html">Privacyverklaring</a></p>
-        <p><a href="#check">Check je adres</a></p>
-      </div>
+      <nav class="serviceLinks" aria-label="Service">
+        <a href="contact.html">Contact</a>
+        <a href="index.html#vragen">Veelgestelde vragen</a>
+        <a href="privacy.html">Privacyverklaring</a>
+        <a href="index.html#wachtlijst">Wachtlijst</a>
+      </nav>
       <p class="site-footer__src">Waterdiepte en FCAB-omgevingsscore: Klimaateffectatlas, 2026 (CC BY 4.0). Adressen, gebouwen en kaart: PDOK en Kadaster (BAG). De uitkomst is een indicatie, geen garantie.</p>
     </div>
   </footer>
 
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js?v=nl1"></script>
+  <script src="assets/js/main.js?v=nl2"></script>
 
   <script src="assets/js/hero-video.js"></script>
   <script src="assets/js/kijktips.js"></script>
