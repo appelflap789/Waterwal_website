@@ -214,15 +214,24 @@
     return m ? { lon: parseFloat(m[1]), lat: parseFloat(m[2]) } : null;
   }
   function geocode() {
-    var fl = '&fl=id,weergavenaam,centroide_ll,postcode,type,adresseerbaarobject_id,gemeentecode';
+    const query=input.value.trim();
+    const selected=chosen;
+    var fl = '&fl=id,weergavenaam,centroide_ll,centroide_rd,straatnaam,huis_nlt,woonplaatsnaam,postcode,type,adresseerbaarobject_id,gemeentecode';
     var url = chosen
       ? C.PDOK_SEARCH + '/lookup?id=' + encodeURIComponent(chosen.id) + fl
-      : C.PDOK_SEARCH + '/free?q=' + encodeURIComponent(input.value.trim()) + '&fq=type:(adres OR postcode OR weg)&rows=1' + fl;
+      : C.PDOK_SEARCH + '/free?q=' + encodeURIComponent(input.value.trim()) + '&fq=type:adres&rows=1' + fl;
     return fetchJSON(url, null, 10000).then(function (data) {
       var doc = data.response && data.response.docs && data.response.docs[0];
       var pt = doc && parsePoint(doc.centroide_ll);
       if (!pt) { var e = new Error('notfound'); e.notFound = true; throw e; }
-      return { name: doc.weergavenaam, postcode: doc.postcode || null, coords: pt,
+      const key=value=>String(value).toLowerCase().replace(/[\s,.-]+/g,'');
+      const exact=[doc.weergavenaam,doc.postcode+doc.huis_nlt,doc.straatnaam+doc.huis_nlt+doc.woonplaatsnaam];
+      if(!selected && !exact.some(value=>key(value)===key(query))){
+        input.focus();
+        suggest(query);
+        throw fail('confirmAddress');
+      }
+      return { name: doc.weergavenaam, postcode: doc.postcode || null, coords: pt, rd: parsePoint(doc.centroide_rd),
                vbo: doc.type === 'adres' ? doc.adresseerbaarobject_id || null : null, gemeente: doc.gemeentecode || null };
     });
   }
@@ -250,6 +259,63 @@
   }
   function fail(flag) { var e = new Error(flag); e[flag] = true; return e; }
 
+  const localPostcodes = new Set(["3401", "3402", "3403", "3404", "3405", "3412", "3417", "3431", "3432", "3433", "3434", "3435", "3436", "3437", "3438", "3439", "3451", "3452", "3453", "3454", "3455", "3481", "3511", "3512", "3513", "3514", "3515", "3521", "3522", "3523", "3524", "3525", "3526", "3527", "3528", "3531", "3532", "3533", "3534", "3541", "3542", "3543", "3544", "3545", "3546", "3551", "3552", "3553", "3554", "3555", "3561", "3562", "3563", "3564", "3565", "3566", "3571", "3572", "3573", "3581", "3582", "3583", "3584", "3585", "3601", "3602", "3603", "3604", "3605", "3606", "3607", "3608", "3611", "3612", "3615", "3621", "3625", "3628", "3701", "3702", "3703", "3704", "3705", "3706", "3708", "3709", "3721", "3722", "3723", "3731", "3732", "3735", "3737", "3738", "3981", "3984", "3985", "3992", "3993", "3994", "4132"]);
+  const atlas='https://cas.cloud.sogelink.com/public/data/org/gws/YWFMLMWERURF/kea_public/wms';
+  const layerName='nl_fcab_omgevingsscore_wateroverlast_v20260806';
+
+  // Check the actual footprint as WMS can also return nearby buildings.
+  function containsPoint(geometry,x,y){
+    function inRing(points){
+      let inside=false;
+      for(let i=0,j=points.length-1;i<points.length;j=i++){
+        const [a,b]=points[i], [c,d]=points[j];
+        if((b>y)!==(d>y) && x<(c-a)*(y-b)/(d-b)+a) inside=!inside;
+      }
+      return inside;
+    }
+    const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[];
+    return polygons.some(([outer,...holes])=>inRing(outer)&&!holes.some(inRing));
+  }
+
+  async function getRecord(place) {
+    const pc=place.postcode.slice(0,4);
+    if(localPostcodes.has(pc)){
+      const records=await loadShard(pc);
+      if(records[place.vbo])return {value:records[place.vbo],national:false};
+    }
+    if(!place.rd || !/^\d{16}$/.test(place.vbo))throw fail('noData');
+    const x=Math.round(place.rd.lon), y=Math.round(place.rd.lat);
+    const url='https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&request=GetFeature&typeNames=bag:verblijfsobject&outputFormat=application/json&bbox='+[x-2,y-2,x+2,y+2,'EPSG:28992'].join(',');
+    const bag=await fetchJSON(url,null,10000);
+    if(!Array.isArray(bag.features))throw fail('unavailable');
+    const ids=[...new Set(bag.features.map(f=>f.properties).filter(p=>p.identificatie===place.vbo).map(p=>p.pandidentificatie))];
+    if(!ids.length || ids.some(id=>!/^\d{16}$/.test(id)))throw fail('noData');
+    if(ids.length!==1)throw fail('noData');
+    const query=new URLSearchParams({
+      service:'WMS', version:'1.3.0', request:'GetFeatureInfo',
+      layers:layerName, query_layers:layerName, styles:'', crs:'EPSG:28992',
+      bbox:[x-5.05,y-5.05,x+5.05,y+5.05].join(','),width:101,height:101,
+      format:'image/png',info_format:'application/json',i:50,j:50,feature_count:10
+    });
+    const data=await fetchJSON(atlas+'?'+query,{referrerPolicy:'no-referrer'},10000);
+    if(!Array.isArray(data.features))throw fail('unavailable');
+    const hits=data.features.filter(f=>f.geometry && containsPoint(f.geometry,x,y));
+    if(hits.length!==1 || hits[0].properties.identificatie_bag!==ids[0])throw fail('noData');
+    const p=hits[0].properties;
+    const k=Number(Object.keys(C.KLASSEN).find(key=>C.KLASSEN[key].range===p.waterdiepte_klasse));
+    if(!k || k<2 || !Number.isFinite(p.waterdiepte_p99) || p.waterdiepte_p99<0)throw fail('noData');
+    const cm=Math.round(p.waterdiepte_p99*100);
+    return {value:[k,1,cm,-1,1].join(','),national:true};
+  }
+  function coverage(national){
+    state.national=national;
+    $('#nationalNotice').hidden=!national;
+    $('#chips').hidden=national;
+    $('#mapWater').closest('label').hidden=national;
+    $('#legendWater').hidden=national;
+    $('#legendWater').previousElementSibling.hidden=national;
+    $('#mapExplanation').textContent=national?'Gebouwen zonder score zijn niet ingekleurd. De straatkaart is hier niet beschikbaar.':'De kaart volgt de bui die je kiest.';
+  }
   var checking = false;
   function runCheck() {
     var q = input.value.trim();
@@ -264,16 +330,13 @@
       $('#mapCard h3').textContent='Water rond je huis'; state.address = place.name; state.postcode = place.postcode; state.coords = place.coords;
       input.value = place.name;
       showResultLoading();
-      return loadShard(place.postcode.slice(0, 4)).then(function (recs) {
-        var rec = recs[String(place.vbo)];
-        if (!rec) throw fail('noData');
-        return rec;
-      });
+      return getRecord(place);
     }).then(function (rec) {
       // "k70,k90,d70,d90,f": FCAB-klasse per bui, waterdiepte tegen de gevel (cm), f = officieel FCAB
-      var p = rec.split(',').map(Number);
+      var p = rec.value.split(',').map(Number);
+      coverage(rec.national);
       state.klasse = { r70: p[0], r90: p[1] };
-      state.risk = { r70: p[2] >= 2 ? p[2] / 100 : null, r90: p[3] >= 2 ? p[3] / 100 : null };
+      state.risk = { r70: p[2] >= 2 && !(rec.national && p[0]===2) ? p[2] / 100 : null, r90: p[3] >= 2 ? p[3] / 100 : null };
       state.fcabOfficial = p[4] === 1;
       state.mode = 'result';
       setMsg('');
@@ -281,10 +344,11 @@
     }).catch(function (err) {
       resultEl.hidden = true;
       $('#uitkomst').hidden = true;
-      if (err && err.notFound) setMsg('We vinden dit adres niet. Probeer postcode en huisnummer, bijvoorbeeld 3512 JE 29.', true);
+      if(err && err.confirmAddress) setMsg('Kies het juiste adres uit de lijst of vul postcode en huisnummer in.',true);
+      else if (err && err.notFound) setMsg('We vinden dit adres niet. Probeer postcode en huisnummer, bijvoorbeeld 3512 JE 29.', true);
       else if (err && err.noAddr) setMsg('Kies een adres met huisnummer, dan zoeken we je gebouw op.', true);
-      else if (err && err.noData) setMsg('Voor dit adres hebben we nog geen gegevens. De check werkt nu alleen in ' + C.AREA_NAME + '. Je kunt wel zelf een waterhoogte kiezen.', true);
-      else setMsg('Adressen zoeken lukt nu even niet. Probeer het zo opnieuw, of kies zelf een waterhoogte.', true);
+      else if (err && err.noData) setMsg('Voor dit adres is geen betrouwbare gebouwscore beschikbaar. Dat betekent niet dat het er droog blijft.', true);
+      else setMsg('De adrescheck is tijdelijk niet beschikbaar. Probeer het later opnieuw.', true);
     }).then(function () {
       checking = false;
       btn.classList.remove('is-loading'); btn.disabled = false;
@@ -300,7 +364,7 @@
 
   function renderChips() {
     while (chipsEl.firstChild) chipsEl.removeChild(chipsEl.firstChild);
-    C.SCENARIOS.forEach(function (s) {
+    (state.national ? C.SCENARIOS.slice(0,1) : C.SCENARIOS).forEach(function (s) {
       var d = state.risk ? state.risk[s.id] : null;
       var b = el('button', { type: 'button', class: 'chip', role: 'radio', 'data-id': s.id, 'data-level': levelOf(d), 'aria-checked': s.id === state.scenario ? 'true' : 'false', tabindex: s.id === state.scenario ? '0' : '-1' });
       var dot = el('i', { class: 'chip__dot chip__dot--fcab', 'aria-hidden': 'true' });
@@ -324,9 +388,11 @@
   });
 
   function showResultLoading() {
+    $('#mapCard').hidden=true;
     $('#resAddr').textContent = state.address;
     $('#resPre').textContent = ''; $('#resValue').textContent = '00 cm'; $('#resPost').textContent = '';
     $('#resSub').textContent = 'We zoeken je gebouw op…';
+    $('#chips').inert=true;
     state.risk = null; state.klasse = null; state.scenario = null;
     $('#resRisk').hidden = true;
     renderChips();
@@ -363,6 +429,7 @@
 
   $('#openingWidth').onchange=renderVerdict;
   function showResult() {
+    $('#chips').inert=false;
     resultEl.classList.remove('is-loading');
     resultEl.hidden = false;
     state.scenario = C.SCENARIOS[0].id;
@@ -408,7 +475,7 @@
     var d = state.risk[state.scenario];
     $('#resAddr').textContent = state.address;
     if (state.klasse[sc.id]===1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent='Geen gebouwgegevens bij deze bui.'; } else if (d == null) {
-      $('#resPre').textContent = ''; $('#resValue').textContent = 'Droog'; $('#resPost').textContent = '';
+      $('#resPre').textContent = ''; $('#resValue').textContent = state.national ? '< 2 cm' : 'Droog'; $('#resPost').textContent = '';
       $('#resSub').textContent = 'Bij ' + sc.when + ' staat er geen hinderlijk water tegen je gevel.';
     } else {
       $('#resPre').textContent = 'Tot'; $('#resValue').textContent = fmtDepth(d); $('#resPost').textContent = 'water';
@@ -627,6 +694,7 @@
         map.setView(ll, 17);
         pin.setLatLng(ll);
       }
+      map.setMinZoom(state.national ? 16 : 8);
       updateMapLayer();
       $('.locate').hidden = false;
       setTimeout(function () { map.invalidateSize(); }, 60);
@@ -636,11 +704,20 @@
     var sc = scenarioById(state.scenario) || C.SCENARIOS[0];
     if (!map) return;
     var src = '<a href="https://www.klimaateffectatlas.nl" target="_blank" rel="noopener">Klimaateffectatlas</a>';
-    var wantWater = $('#mapWater').checked, wantGeb = $('#mapGebouwen').checked;
+    var nationalUrl=atlas;
+    var buildingUrl=state.national?nationalUrl:sc.gebouwen;
+    var wantWater = !state.national && $('#mapWater').checked, wantGeb = $('#mapGebouwen').checked;
     if (waterLayer && (waterUrl !== sc.water || !wantWater)) { map.removeLayer(waterLayer); waterLayer = null; }
-    if (gebouwLayer && (gebouwUrl !== sc.gebouwen || !wantGeb)) { map.removeLayer(gebouwLayer); gebouwLayer = null; }
+    if (gebouwLayer && (gebouwUrl !== buildingUrl || !wantGeb)) { map.removeLayer(gebouwLayer); gebouwLayer = null; }
     if (wantWater && !waterLayer) { waterLayer = dataLayer(sc.water, 2, 'Water: ' + src).setOpacity(0.85).addTo(map); waterUrl = sc.water; }
-    if (wantGeb && !gebouwLayer) { gebouwLayer = dataLayer(sc.gebouwen, 3, 'Gebouwen: FCAB, ' + src).addTo(map); gebouwUrl = sc.gebouwen; }
+    if(wantGeb && !gebouwLayer){
+      gebouwLayer=state.national ? window.L.tileLayer.wms(nationalUrl,{layers:layerName,format:'image/png',transparent:true,tileSize:512,version:'1.1.1',minZoom:16,maxZoom:19,maxNativeZoom:18,attribution:'FCAB: '+src,keepBuffer:1,updateWhenIdle:true,bounds:[[50.72,3.2],[53.55,7.3]]}) : dataLayer(sc.gebouwen,3,'Gebouwen: FCAB, '+src);
+      if(state.national)gebouwLayer.on('tileerror',function(){
+        if(this===gebouwLayer)$('#mapExplanation').textContent='Niet alle gebouwkleuren konden worden geladen.';
+      });
+      gebouwLayer.addTo(map);
+      gebouwUrl=buildingUrl;
+    }
   }
   $('#mapWater').addEventListener('change', updateMapLayer);
   $('#mapGebouwen').addEventListener('change', updateMapLayer);

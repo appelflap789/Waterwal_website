@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/css/store.css">
   <link rel="stylesheet" href="assets/css/kijktips.css">
   <link rel="stylesheet" href="assets/css/watercheck.css">
-</head>
+<style>#nationalNotice{color:white;max-width:295px;font-size:15px;line-height:1.35;padding:10px 0}#nationalNotice strong{color:#cef478}#chips[hidden]{display:none!important}</style></head>
 <body>
   <a class="skip" href="#check">Naar de adrescheck</a>
 
@@ -67,7 +67,7 @@
             <p class="check__msg" id="checkMsg" role="status" aria-live="polite"></p>
           </form>
 
-          <p class="hero__hint" id="checkHint">Bekijk de verwachte waterhoogte in Utrecht en omgeving · Gratis, zonder account. <button class="link" type="button" id="manualBtn">Zelf een waterhoogte kiezen</button></p>
+          <p class="hero__hint" id="checkHint">Landelijke proef · 70 mm in één uur waar gebouwgegevens beschikbaar zijn · Gratis, zonder account. <button class="link" type="button" id="manualBtn">Zelf een waterhoogte kiezen</button></p>
           <details class="hero__sources">
           <summary>Bronnen</summary>
           <ul>
@@ -110,7 +110,7 @@
             <p id="resSub"></p>
             <svg viewBox="0 0 540 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#267c75" d="M0 25 Q80 -5 175 32 T355 32 T540 28V80H0Z"/><path fill="#56b7a3" d="M0 42 Q98 78 205 40 T395 44 T540 37V80H0Z"/></svg>
           </div>
-          <div class="chips chips--seg" id="chips" role="radiogroup" aria-label="Kies een bui"></div>
+          <div id="nationalNotice" hidden><strong>Landelijke proef</strong><br>Alleen gebouwscores bij 70 mm regen in één uur.</div><div class="chips chips--seg" id="chips" role="radiogroup" aria-label="Kies een bui"></div>
           </div>
           <div id="mapCard" hidden>
             <h3 class="sr-only">Water rond je huis</h3>
@@ -131,11 +131,11 @@
                 <ul class="maplegend maplegend--gebouw" id="legendGebouwen" aria-label="FCAB-klassen"></ul>
                 <p class="maplegend__title">Water op straat</p>
                 <ul class="maplegend" id="legendWater" aria-label="Waterdiepte op straat"></ul>
-                <p>De kaart volgt de bui die je kiest.</p>
+                <p id="mapExplanation">De kaart volgt de bui die je kiest.</p>
               </div>
               </details><details class="mapsources">
                 <summary>Bronnen</summary>
-                <p>Berekend met de Klimaateffectatlas (2026): waterdiepte bij hevige neerslag (70 en 90 mm in een uur) en de FCAB-omgevingsscore wateroverlast. Het gaat om regenwater dat op straat blijft staan, niet om rivieren, meren of zee (kijk daarvoor op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>). Nu alleen voor Utrecht en directe omgeving. Geen garantie.</p>
+                <p>Berekend met de Klimaateffectatlas (2026): waterdiepte bij hevige neerslag (70 en 90 mm in een uur) en de FCAB-omgevingsscore wateroverlast. Het gaat om regenwater dat op straat blijft staan, niet om rivieren, meren of zee (kijk daarvoor op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>). De bui van 90 mm en de straatkaart zijn alleen beschikbaar in Utrecht en omgeving. Geen garantie.</p>
                 <p id="resBron"></p>
                 <p>Kaart: Klimaateffectatlas, 2026 (CC BY 4.0).</p>
               </details>
@@ -401,7 +401,7 @@
           </details>
           <details>
             <summary>Hoe betrouwbaar is de kaart?</summary>
-            <p>Alles komt uit de Klimaateffectatlas: landelijke berekeningen van waar regenwater blijft staan bij een wolkbreuk van 70 mm en van 90 mm in een uur, op een raster van 50 bij 50 cm. Voor de bui van 70 mm gebruiken we de officiële FCAB-omgevingsscore per gebouw. Voor de bui van 90 mm bestaat die score niet; die rekenen we zelf op dezelfde manier uit (het diepste water vlak langs de gevel). Het zijn berekeningen: ze laten zien wat er kán gebeuren, niet wat er zeker gebeurt. Een drempel, kelderingang of verhoogde stoep zit er niet in.</p>
+            <p>Alles komt uit de Klimaateffectatlas: landelijke berekeningen van waar regenwater blijft staan bij een wolkbreuk van 70 mm en van 90 mm in een uur, op een raster van 50 bij 50 cm. In deze proef tonen we buiten Utrecht en omgeving alleen de gebouwscore bij 70 mm. Voor de bui van 70 mm gebruiken we de officiële FCAB-omgevingsscore per gebouw. Voor de bui van 90 mm bestaat die score niet; die rekenen we zelf op dezelfde manier uit (het diepste water vlak langs de gevel). Het zijn berekeningen: ze laten zien wat er kán gebeuren, niet wat er zeker gebeurt. Een drempel, kelderingang of verhoogde stoep zit er niet in.</p>
           </details>
           <details>
             <summary>Wat betekent het als mijn gebouw rood kleurt?</summary>
@@ -481,7 +481,7 @@
   </footer>
 
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=nl1"></script>
 
   <script src="assets/js/hero-video.js"></script>
   <script src="assets/js/kijktips.js"></script>
