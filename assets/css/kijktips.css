@@ -18,3 +18,8 @@
  #kijktips h3{margin:0;font-size:14px;line-height:1.25;font-weight:650}
  #kijktips a:focus-visible{outline-offset:-2px}
 }
+
+#kijktips.wrap{max-width:1040px;margin:0 auto clamp(28px,5vw,68px)}
+@media(min-width:761px){
+ #kijktips.wrap{padding-top:12px}
+}

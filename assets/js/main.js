@@ -438,7 +438,7 @@
     $('#nextTitle').textContent = high ? 'Meer nodig dan zakken' : usable ? 'Bescherm je voordeur tegen regenwater' : low ? 'Goed nieuws voor jouw adres' : 'Onvoldoende gegevens';
     $('#nextText').textContent = high
       ? 'Bij deze hoogte zijn waterzakken alleen onvoldoende. Vraag een specialist om advies over je woning.'
-      : usable ? 'Komt het water boven je drempel? Met waterzakken kun je een tijdelijke dam voor je deur maken.'
+      : usable ? 'Kan er regenwater over je drempel komen? Leg dan waterzakken tegen elkaar voor je deur.'
       : low ? 'Volgens de kaart blijft het water bij deze bui onder de 2 cm. Benieuwd hoe onze waterzakken werken?'
       : 'Voor dit gebouw kunnen we niet bepalen of waterzakken zinvol zijn.';
     $('#buyBags').textContent = low ? 'Ontdek onze waterzakken →' : 'Bekijk waterzakken →';
