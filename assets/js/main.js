@@ -1,15 +1,12 @@
-/* Waterwal — gedrag van de pagina. Geen libraries, behalve Leaflet (pas geladen als er een kaart nodig is).
-   Indeling: 1 hulpjes · 2 rekenregel · 3 tekening · 4 adres zoeken · 5 resultaat · 6 advies · 7 kaart
-             9 pagina-algemeen */
+/* Waterwal — gedrag van de startpagina. Leaflet wordt pas geladen als er een kaart nodig is.
+   Indeling: hulpjes · adres zoeken · resultaat · kaart · pagina-algemeen */
 (function () {
   'use strict';
 
   var C = window.WATERWAL;
-  var SHOW_ADVICE = C.SHOW_ADVICE !== false; // zakkenadvies aan/uit, zie config.js
-  var B = C.BAG;
   document.documentElement.classList.add('js');
 
-  /* ───────── 1. hulpjes ───────── */
+  /* ───────── hulpjes ───────── */
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function el(tag, attrs, text) {
@@ -18,19 +15,11 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  var SVG_NS = 'http://www.w3.org/2000/svg';
-  function svg(tag, attrs) {
-    var n = document.createElementNS(SVG_NS, tag);
-    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
-    return n;
-  }
   function fmtDepth(m) {
     var cm = Math.round(m * 100);
     if (cm < 100) return cm + ' cm';
     return (cm / 100).toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' m';
   }
-  function fmtEUR(n) { return '€ ' + n.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function ceil(x) { return Math.ceil(x - 1e-9); } // 0.6 / 0.12 is in JavaScript net iets meer dan 5
   function fetchJSON(url, opts, timeoutMs) {
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 15000);
@@ -44,97 +33,17 @@
       });
     }, function (err) { clearTimeout(timer); throw err; });
   }
-  function scenarioById(id) { return C.SCENARIOS.filter(function (s) { return s.id === id; })[0]; }
-
-  var MAX_HOLD_CM = Math.round((B.maxStackM - B.freeboardM) * 100); // hoogste water dat een stapel nog keert
-  var MAX_LAYERS = ceil(B.maxStackM / B.layerHeightM);
-
   var state = {
-    mode: 'idle',        // idle | result | manual
     address: null,
-    postcode: null,
     coords: null,
-    risk: null,          // { r70: 0.23 | null, r90: ... } waterdiepte tegen de gevel in meter
-    klasse: null,        // { r70: 1..7, r90: 1..7 } FCAB-klasse (zie config KLASSEN)
-    fcabOfficial: false, // true = klasse bij 70 mm komt uit de FCAB-kaart zelf
-    scenario: null,
-    custom: false,       // true = bezoeker heeft zelf aan de schuif gezeten
-    tooDeep: false,
-    viewDepthM: 0.12,    // waterstand in de tekening
-    adviceCm: 12,        // waterhoogte waarmee het advies rekent
-    openings: [{ type: 'voordeur', w: 90 }],
-    color: 'zwart',
+    depth: null,         // waterdiepte tegen de gevel in meter, null = droog
+    klasse: 1,           // FCAB-klasse 1..7 (zie KLASSEN in config.js)
+    fcabOfficial: false, // true = de klasse komt uit de FCAB-kaart zelf
+    national: false,     // true = buiten Utrecht: alleen de landelijke gebouwscore
+    profile: null,       // { kind, wet } woningtype en aantal natte gevelkanten
   };
 
-
-  /* ───────── 2. rekenregel ───────── */
-  function layersFor(cm) {
-    return Math.min(MAX_LAYERS, Math.max(1, ceil((cm / 100 + B.freeboardM) / B.layerHeightM)));
-  }
-  function computeAdvice(cm, openings) {
-    var eff = B.lengthM - B.overlapM;
-    var layers = layersFor(cm);
-    var sum = 0;
-    var lines = openings.map(function (o) {
-      var perLayer = ceil((o.w / 100) / eff) + 1; // +1 voor de aansluiting op de muur
-      var bags = perLayer * layers;
-      sum += bags;
-      return { type: o.type, w: o.w, perLayer: perLayer, bags: bags };
-    });
-    var withReserve = ceil(sum * (1 + B.reserve));
-    var total = Math.max(B.minBags, withReserve);
-    return { layers: layers, lines: lines, sum: sum, reserve: withReserve - sum, total: total, minApplied: total > withReserve, price: total * B.priceEUR };
-  }
-
-  /* ───────── 3. tekening ───────── */
-  var sceneEl = $('#scene');
-  var PX_PER_CM = 1.2;
-  var GROUND_Y = 330;
-  var DOOR_X = 341;
-  var bagsKey = '';
-
-  function drawSceneBags(layers) {
-    var key = layers + state.color;
-    if (key === bagsKey) return;
-    bagsKey = key;
-    var g = $('#scBags');
-    while (g.firstChild) g.removeChild(g.firstChild);
-    g.setAttribute('data-bag', state.color);
-    var h = B.layerHeightM * 100 * PX_PER_CM;
-    var w = 50;
-    for (var i = 0; i < layers; i++) {
-      var x = DOOR_X - 1 - w - (i % 2 ? 7 : 0);
-      var y = GROUND_Y - h * (i + 1);
-      var r = svg('rect', { class: 'sc-bag', x: x, y: y + 0.6, width: w, height: h - 1.2, rx: h / 2.4, style: '--i:' + i });
-      var seam = svg('path', { class: 'sc-bag__seam', d: 'M' + (x + 9) + ' ' + (y + h / 2) + 'h' + (w - 18), style: '--i:' + i });
-      g.appendChild(r);
-      g.appendChild(seam);
-    }
-  }
-
-  function renderScene() {
-    var depthM = state.viewDepthM;
-    var layers = state.mode === 'idle' ? 2 : (state.tooDeep ? MAX_LAYERS : layersFor(state.adviceCm));
-    var flooded = depthM > layers * B.layerHeightM + 1e-9;
-    var levelPx = Math.min(depthM * 100 * PX_PER_CM, 292);
-    sceneEl.style.setProperty('--level', levelPx.toFixed(1));
-    sceneEl.classList.toggle('is-flooded', flooded);
-    sceneEl.classList.toggle('is-dry', depthM <= 0.004);
-    drawSceneBags(layers);
-    $('#scDepth').textContent = depthM > 0.004 ? fmtDepth(depthM) : 'droog';
-
-    var cap;
-    var lagen = layers + (layers === 1 ? ' laag' : ' lagen');
-    var sc = state.scenario && scenarioById(state.scenario);
-    if (state.mode === 'idle') cap = 'Voorbeeld: 12 cm water buiten, binnen blijft het droog.';
-    else if (flooded || (state.tooDeep && !state.custom)) cap = fmtDepth(depthM) + ' water: hoger dan een stapel zakken veilig kan keren.';
-    else if (state.custom || !sc) cap = 'Eigen waterhoogte: ' + fmtDepth(depthM) + '. ' + lagen + ' zakken houden het buiten.';
-    else if (depthM <= 0.004) cap = sc.name + ': je adres blijft droog.';
-    else cap = sc.name + ': ' + fmtDepth(depthM) + ' water. ' + lagen + ' zakken houden het buiten.';
-    $('#sceneCap').textContent = cap;
-  }
-
-  /* ───────── 4. adres zoeken (PDOK Locatieserver) ───────── */
+  /* ───────── adres zoeken (PDOK Locatieserver) ───────── */
   var form = $('#checkForm');
   var input = $('#addr');
   var list = $('#addrList');
@@ -342,21 +251,19 @@
 
     geocode().then(function (place) {
       if (!place.vbo) throw fail('noAddr');
-      $('#mapCard h3').textContent='Water rond je huis'; state.address = place.name; state.postcode = place.postcode; state.coords = place.coords;
+      state.address = place.name; state.coords = place.coords;
       input.value = place.name;
       showResultLoading();
       return getRecord(place);
     }).then(function (rec) {
-      // "k70,k90,d70,d90,f": FCAB-klasse per bui, waterdiepte tegen de gevel (cm), f = officieel FCAB
-      var p = rec.value.split(',').map(Number);
-      // Optional BAG profile and number of wet facade directions (70 mm).
-      state.profile = { kind: p[5], wet: p[6] };
+      // "k70,k90,d70,d90,f,type,nat70,nat90"; de site gebruikt alleen de bui van 70 mm.
+      const [k, , cm, , official, kind, wet] = rec.value.split(',').map(Number);
+      state.profile = { kind, wet };
       $('#estimateWhy').open = false;
       coverage(rec.national);
-      state.klasse = { r70: p[0], r90: p[1] };
-      state.risk = { r70: p[2] >= 2 && !(rec.national && p[0]===2) ? p[2] / 100 : null, r90: p[3] >= 2 ? p[3] / 100 : null };
-      state.fcabOfficial = p[4] === 1;
-      state.mode = 'result';
+      state.klasse = k || 1;
+      state.depth = cm >= 2 && !(rec.national && k === 2) ? cm / 100 : null;
+      state.fcabOfficial = official === 1;
       setMsg('');
       showResult();
     }).catch(function (err) {
@@ -373,7 +280,7 @@
     });
   }
 
-  /* ───────── 5. resultaat en buien ───────── */
+  /* ───────── resultaat ───────── */
   var resultEl = $('#result');
   function showResultLoading() {
     $$('.mapFooter details').forEach(item => { item.open = false; });
@@ -383,7 +290,6 @@
     $('#resAddr').textContent = state.address;
     $('#resPre').textContent = ''; $('#resValue').textContent = '00 cm'; $('#resPost').textContent = '';
     $('#resSub').textContent = 'We zoeken je gebouw op…';
-    state.risk = null; state.klasse = null; state.scenario = null;
     $('#resRisk').hidden = true;
     resultEl.hidden = false;
     $('#uitkomst').hidden = false;
@@ -409,13 +315,12 @@
   }
 
   function renderVerdict() {
-    var sc = scenarioById(state.scenario);
-    var k = state.klasse[sc.id] || 1;
+    var k = state.klasse;
     var K = C.KLASSEN[k];
     var box = $('#resRisk');
     box.setAttribute('data-level', K.level);
-    var bron = sc.id === 'r70' && !state.fcabOfficial
-      ? 'berekend volgens de FCAB-methode (dit gebouw staat niet in de FCAB-kaart)' : sc.bron;
+    var bron = state.fcabOfficial ? 'FCAB-omgevingsscore van de Klimaateffectatlas'
+      : 'berekend volgens de FCAB-methode (dit gebouw staat niet in de FCAB-kaart)';
     $('#resBron').textContent = 'Kleur van je gebouw: ' + bron + '.';
     const atRisk = k >= 3;
     $('#resRiskLabel').textContent = k < 3 ? K.name === 'Geen' ? 'Geen hinder verwacht' : 'Onbekend' : 'Risico: ' + K.name.toLowerCase();
@@ -488,13 +393,8 @@
   function showResult() {
     resultEl.classList.remove('is-loading');
     resultEl.hidden = false;
-    state.scenario = C.SCENARIOS[0].id;
-    selectScenario(state.scenario, false);
-    if (SHOW_ADVICE) {
-      $('#advies').hidden = false;
-      renderOpenings();
-      renderAdvice();
-    }
+    renderVerdict();
+    renderHeadline();
     initMap();
     input.blur();
     if (compact.matches) return alignMobile();
@@ -506,26 +406,10 @@
     });
   }
 
-  function selectScenario(id, fromUser) {
-    var d = state.risk[id];
-    state.scenario = id;
-    state.custom = false;
-    if (d == null) { state.tooDeep = false; state.viewDepthM = 0; state.adviceCm = 0; }
-    else if (d * 100 > MAX_HOLD_CM) { state.tooDeep = true; state.viewDepthM = d; state.adviceCm = B.rainDefaultCm; }
-    else { state.tooDeep = false; state.viewDepthM = d; state.adviceCm = Math.round(d * 100); }
-
-    renderVerdict();
-    renderHeadline();
-    renderScene();
-    if (!$('#advies').hidden) renderAdvice();
-    updateMapLayer();
-  }
-
   function renderHeadline() {
-    var sc = scenarioById(state.scenario);
-    var d = state.risk[state.scenario];
+    var d = state.depth;
     $('#resAddr').textContent = state.address;
-    if (state.klasse[sc.id]===1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent='Geen gebouwgegevens bij deze bui.'; } else if (d == null) {
+    if (state.klasse === 1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent='Geen gebouwgegevens bij deze bui.'; } else if (d == null) {
       $('#resPre').textContent = ''; $('#resValue').textContent = state.national ? '< 2 cm' : 'Droog'; $('#resPost').textContent = '';
       $('#resSub').textContent = 'Bij extreme regen verwachten we hier minder dan 2 cm water.';
     } else {
@@ -536,178 +420,10 @@
 
   $('#resChange').addEventListener('click', function () { input.focus(); input.select(); });
 
-  if (!SHOW_ADVICE) {
-    // zonder zakkenadvies hebben deze knoppen geen doel
-    $('#manualBtn').hidden = true;
-    $('#toAdvice').hidden = true;
-  }
-
-  $('#manualBtn').addEventListener('click', function () {
-    if (state.mode === 'idle') { state.mode = 'manual'; state.custom = true; state.adviceCm = B.rainDefaultCm; state.viewDepthM = B.rainDefaultCm / 100; }
-    $('#advies').hidden = false;
-    renderOpenings();
-    renderAdvice();
-    renderScene();
-    $('#advies').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  /* ───────── 6. zakkenadvies ───────── */
-  var range = $('#depthRange');
-  range.max = MAX_HOLD_CM;
-  var lastTotal = null;
-
-  function openingLabel(type) {
-    var o = C.OPENINGS.filter(function (x) { return x.type === type; })[0];
-    return o ? o.label : 'Opening';
-  }
-
-  function renderOpenings() {
-    var ul = $('#openings');
-    while (ul.firstChild) ul.removeChild(ul.firstChild);
-    state.openings.forEach(function (o, i) {
-      var li = el('li', { class: 'opening' });
-      var sel = el('select', { 'aria-label': 'Soort opening ' + (i + 1) });
-      C.OPENINGS.forEach(function (t) {
-        var opt = el('option', { value: t.type }, t.label);
-        if (t.type === o.type) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      sel.addEventListener('change', function () {
-        o.type = sel.value;
-        var def = C.OPENINGS.filter(function (x) { return x.type === o.type; })[0];
-        if (def && o.type !== 'eigen') { o.w = def.w; num.value = def.w; }
-        renderAdvice();
-      });
-      var wrap = el('div', { class: 'opening__w' });
-      var num = el('input', { type: 'number', min: '30', max: '600', step: '5', inputmode: 'numeric', value: o.w, 'aria-label': 'Breedte in centimeters' });
-      num.addEventListener('input', function () {
-        var v = parseInt(num.value, 10);
-        if (isFinite(v)) { o.w = Math.min(600, Math.max(30, v)); renderAdvice(); }
-      });
-      num.addEventListener('blur', function () { num.value = o.w; });
-      wrap.appendChild(num); wrap.appendChild(el('span', null, 'cm'));
-      var rm = el('button', { type: 'button', class: 'opening__rm', 'aria-label': 'Opening verwijderen' });
-      rm.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>';
-      rm.disabled = state.openings.length === 1;
-      rm.addEventListener('click', function () { state.openings.splice(i, 1); renderOpenings(); renderAdvice(); });
-      li.appendChild(sel); li.appendChild(wrap); li.appendChild(rm);
-      ul.appendChild(li);
-    });
-  }
-  (function buildAddButtons() {
-    var box = $('#addOpening');
-    C.OPENINGS.forEach(function (t) {
-      var b = el('button', { type: 'button' }, t.label);
-      b.addEventListener('click', function () {
-        if (state.openings.length >= 8) return;
-        state.openings.push({ type: t.type, w: t.w });
-        renderOpenings(); renderAdvice();
-      });
-      box.appendChild(b);
-    });
-  })();
-
-  function drawStack(advice) {
-    var box = $('#stackVisual');
-    var S = 0.8; // px per cm
-    var widest = advice.lines.slice().sort(function (a, b) { return b.w - a.w; })[0];
-    var eff = (B.lengthM - B.overlapM) * 100 * S;
-    var bagW = B.lengthM * 100 * S;
-    var bagH = B.layerHeightM * 100 * S;
-    var shift = eff / 2;
-    var stackW = (widest.perLayer - 1) * eff + bagW + shift;
-    var doorW = widest.w * S;
-    var W = Math.max(stackW, doorW) + 40;
-    var H = 96;
-    var floor = H - 8;
-    var s = svg('svg', { viewBox: '0 0 ' + W.toFixed(0) + ' ' + H, 'data-bag': state.color });
-    s.appendChild(svg('rect', { class: 'sv-door', x: (W - doorW) / 2, y: -10, width: doorW, height: floor + 10 }));
-    var waterY = floor - state.adviceCm * S;
-    if (state.adviceCm > 0) {
-      s.appendChild(svg('rect', { class: 'sv-water', x: 0, y: waterY, width: W, height: floor - waterY }));
-    }
-    var x0 = (W - stackW) / 2;
-    for (var i = 0; i < advice.layers; i++) {
-      for (var j = 0; j < widest.perLayer; j++) {
-        s.appendChild(svg('rect', { class: 'sv-bag', x: x0 + j * eff + (i % 2 ? shift : 0), y: floor - bagH * (i + 1) + 0.5, width: bagW, height: bagH - 1, rx: bagH / 2.4 }));
-      }
-    }
-    if (state.adviceCm > 0) s.appendChild(svg('path', { class: 'sv-waterline', d: 'M0 ' + waterY + 'H' + W }));
-    s.appendChild(svg('path', { class: 'sv-floor', d: 'M0 ' + floor + 'H' + W }));
-    while (box.firstChild) box.removeChild(box.firstChild);
-    box.appendChild(s);
-  }
-
-  function renderAdvice() {
-    var advice = computeAdvice(state.adviceCm, state.openings);
-    var sc = state.scenario && scenarioById(state.scenario);
-    var d = sc && state.risk ? state.risk[state.scenario] : null;
-
-    // schuif
-    range.value = state.adviceCm;
-    range.style.setProperty('--fill', (state.adviceCm / MAX_HOLD_CM * 100) + '%');
-    $('#depthOut').textContent = state.adviceCm + ' cm';
-    var hint;
-    if (state.custom || !sc) hint = 'Eigen waterhoogte. Zakken keren water tot ongeveer ' + MAX_HOLD_CM + ' cm.';
-    else if (state.tooDeep) hint = 'We rekenen met ' + B.rainDefaultCm + ' cm: een waterhoogte waarbij zakken wél helpen. Schuif om aan te passen.';
-    else if (d == null) hint = 'Bij deze bui blijft het droog tegen je gevel. Schuif als je toch met water wilt rekenen.';
-    else hint = 'Waterdiepte tegen je gevel bij de ' + sc.name.toLowerCase() + '. Schuif om met een andere hoogte te rekenen.';
-    $('#depthHint').textContent = hint;
-
-    // eerlijke melding als het water te hoog komt
-    var deep = $('#deepNotice');
-    deep.hidden = !(state.tooDeep && !state.custom);
-    if (!deep.hidden) {
-      $('#deepTitle').textContent = fmtDepth(d) + ' water houden zakken niet tegen.';
-      $('#deepText').textContent = 'Bij deze bui komt het water tegen je gevel hoger dan een stapel zakken kan keren (ongeveer ' + MAX_HOLD_CM + ' cm). Zorg dat je naar een droge verdieping kunt en volg de aanwijzingen van je gemeente. Zakken helpen wél bij minder water; hieronder rekenen we met ' + B.rainDefaultCm + ' cm.';
-    }
-
-    // samenvatting
-    var count = $('#sumBags');
-    count.textContent = advice.total;
-    if (lastTotal !== null && lastTotal !== advice.total) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }
-    lastTotal = advice.total;
-    $('#sumMeta').textContent = advice.layers + (advice.layers === 1 ? ' laag' : ' lagen') + ' hoog, in verband gestapeld zoals bakstenen.';
-    var lines = $('#sumLines');
-    while (lines.firstChild) lines.removeChild(lines.firstChild);
-    advice.lines.forEach(function (l) {
-      var li = el('li');
-      li.appendChild(el('span', null, openingLabel(l.type) + ' (' + l.w + ' cm)'));
-      li.appendChild(el('span', null, l.perLayer + ' per laag × ' + advice.layers + ' = ' + l.bags));
-      lines.appendChild(li);
-    });
-    var extra = el('li');
-    extra.appendChild(el('span', null, advice.minApplied ? 'Kleinste advies' : 'Reserve (' + Math.round(B.reserve * 100) + '%)'));
-    extra.appendChild(el('span', null, advice.minApplied ? advice.total + ' zakken' : '+ ' + advice.reserve));
-    lines.appendChild(extra);
-    $('#sumPrice').textContent = fmtEUR(advice.price);
-    $('#sumPriceHint').textContent = fmtEUR(B.priceEUR) + ' per zak';
-    drawStack(advice);
-    $('#adviceCta').href = 'zakken.html?aantal=' + advice.total;
-  }
-
-  range.addEventListener('input', function () {
-    state.custom = true;
-    state.tooDeep = false;
-    if (state.mode === 'idle') state.mode = 'manual';
-    state.adviceCm = parseInt(range.value, 10) || 0;
-    state.viewDepthM = state.adviceCm / 100;
-    renderAdvice();
-    renderScene();
-  });
-
-  $$('input[name="color"]').forEach(function (r) {
-    r.addEventListener('change', function () {
-      state.color = r.value;
-      renderAdvice();
-      renderScene();
-    });
-  });
-
-  /* ───────── 7. kaart (Leaflet, pas geladen na een adrescheck) ───────── */
-  // Lagen per bui: water op straat (blauw) en de panden in FCAB-kleur (rood). Beide zijn eigen
+  /* ───────── kaart (Leaflet, pas geladen na een adrescheck) ───────── */
+  // Lagen: water op straat (blauw) en de panden in FCAB-kleur (rood). Beide zijn eigen
   // tegels uit de Klimaateffectatlas-data; lege tegels bestaan niet, Leaflet toont daar niets.
-  var map, pin, leafletPromise, waterLayer, gebouwLayer, waterUrl, gebouwUrl;
+  var map, pin, leafletPromise, waterLayer, gebouwLayer, gebouwUrl;
   var BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   function loadLeaflet() {
     if (leafletPromise) return leafletPromise;
@@ -755,16 +471,14 @@
     }).catch(function () { $('#map').textContent='Kaart tijdelijk niet beschikbaar.'; });
   }
   function updateMapLayer() {
-    var sc = scenarioById(state.scenario) || C.SCENARIOS[0];
     if (!map) return;
-    var nationalUrl=atlas;
-    var buildingUrl=state.national?nationalUrl:sc.gebouwen;
+    var buildingUrl = state.national ? atlas : C.TILES.gebouwen;
     var wantWater = !state.national && $('#mapWater').checked, wantGeb = $('#mapGebouwen').checked;
-    if (waterLayer && (waterUrl !== sc.water || !wantWater)) { map.removeLayer(waterLayer); waterLayer = null; }
+    if (waterLayer && !wantWater) { map.removeLayer(waterLayer); waterLayer = null; }
     if (gebouwLayer && (gebouwUrl !== buildingUrl || !wantGeb)) { map.removeLayer(gebouwLayer); gebouwLayer = null; }
-    if (wantWater && !waterLayer) { waterLayer = dataLayer(sc.water, 2).setOpacity(0.85).addTo(map); waterUrl = sc.water; }
+    if (wantWater && !waterLayer) { waterLayer = dataLayer(C.TILES.water, 2).setOpacity(0.85).addTo(map); }
     if(wantGeb && !gebouwLayer){
-      gebouwLayer=state.national ? window.L.tileLayer.wms(nationalUrl,{layers:layerName,format:'image/png',transparent:true,tileSize:512,version:'1.1.1',minZoom:16,maxZoom:19,maxNativeZoom:18,keepBuffer:1,updateWhenIdle:true,bounds:[[50.72,3.2],[53.55,7.3]]}) : dataLayer(sc.gebouwen,3);
+      gebouwLayer=state.national ? window.L.tileLayer.wms(atlas,{layers:layerName,format:'image/png',transparent:true,tileSize:512,version:'1.1.1',minZoom:16,maxZoom:19,maxNativeZoom:18,keepBuffer:1,updateWhenIdle:true,bounds:[[50.72,3.2],[53.55,7.3]]}) : dataLayer(C.TILES.gebouwen,3);
       if(state.national)gebouwLayer.on('tileerror',function(){
         if(this===gebouwLayer)$('#mapExplanation').textContent='Niet alle gebouwkleuren konden worden geladen.';
       });
@@ -789,7 +503,7 @@
     });
   })();
 
-  /* ───────── 9. pagina-algemeen ───────── */
+  /* ───────── pagina-algemeen ───────── */
   var header = $('#siteHeader');
   function onScroll() { header.classList.toggle('is-stuck', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -812,50 +526,6 @@
     });
   });
 
-  renderScene();
-
-  var params = new URLSearchParams(location.search);
-  if (params.get('adres')) { input.value = params.get('adres'); runCheck(); }
-  if (params.get('bevestigd')) {
-    location.replace('wachtlijst.html?bevestigd=1');
-  }
-
-  // Productfoto: wisselt tussen zwart en wit; knoppen kiezen zelf, hover of focus pauzeert.
-  (function () {
-    var box = $('#bagShow');
-    if (!box) return;
-    var imgs = $$('.bags__frame img', box), btns = $$('.bags__switch button', box), cur = 0, timer = null;
-    function show(i) {
-      cur = i;
-      imgs.forEach(function (im, j) { im.classList.toggle('is-on', j === i); });
-      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    }
-    function start() {
-      if (timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = setInterval(function () { show((cur + 1) % imgs.length); }, 4000);
-    }
-    function stop() { clearInterval(timer); timer = null; }
-    btns.forEach(function (b, j) { b.addEventListener('click', function () { stop(); show(j); }); });
-    box.addEventListener('mouseenter', stop);
-    box.addEventListener('mouseleave', start);
-    box.addEventListener('focusin', stop);
-    start();
-  })();
-
-  // Ontwerppaneel: alleen met ?tune in de adresbalk.
-  C.api = {
-    simulate: function (depthM) {
-      state.mode = 'manual'; state.custom = true; state.tooDeep = depthM * 100 > MAX_HOLD_CM;
-      state.viewDepthM = depthM; state.adviceCm = Math.min(MAX_HOLD_CM, Math.round(depthM * 100));
-      renderScene();
-    },
-    replayBags: function () { bagsKey = ''; renderScene(); },
-  };
-  if (params.has('voorbeeld') && !params.has('adres')) {
-    state.address='Voorbeeld · Utrecht'; state.coords={lat:52.0907,lon:5.1214};
-    showResultLoading();state.mode='result';state.klasse={r70:6,r90:7};state.risk={r70:.24,r90:.37};
-    $('#mapCard h3').textContent='Voorbeeldkaart · fictieve uitslag';
-    showResult();
-  }
-  if (params.has('tune')) document.body.appendChild(el('script', { src: 'assets/js/tune.js' }));
+  var address = new URLSearchParams(location.search).get('adres');
+  if (address) { input.value = address; runCheck(); }
 })();

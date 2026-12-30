@@ -16,13 +16,12 @@
   <link rel="apple-touch-icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=ww13">
-  <link rel="stylesheet" href="assets/css/shop.css?v=ww13">
-<link rel="stylesheet" href="assets/css/store.css?v=ww13">
-  <link rel="stylesheet" href="assets/css/kijktips.css?v=2">
-  <link rel="stylesheet" href="assets/css/watercheck.css?v=ww14">
-<style>#nationalNotice{color:white;max-width:295px;font-size:15px;line-height:1.35;padding:10px 0}#nationalNotice strong{color:#cef478}#chips[hidden]{display:none!important}</style>
-  <link rel="stylesheet" href="assets/css/service.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/styles.css?v=ww15">
+  <link rel="stylesheet" href="assets/css/shop.css?v=ww15">
+<link rel="stylesheet" href="assets/css/store.css?v=ww15">
+  <link rel="stylesheet" href="assets/css/kijktips.css?v=3">
+  <link rel="stylesheet" href="assets/css/watercheck.css?v=ww15">
+  <link rel="stylesheet" href="assets/css/service.css?v=ww15">
   <link rel="stylesheet" href="assets/css/header.css">
 </head>
 <body>
@@ -73,7 +72,6 @@
           <a class="shopNow" href="waterproducten.html"><span>Of bekijk onze producten tegen wateroverlast</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
           </div>
 
-          <button class="link" type="button" id="manualBtn">Zelf een waterhoogte kiezen</button>
           <details class="hero__sources">
           <summary>Bronnen</summary>
           <ul>
@@ -158,152 +156,8 @@
             <h3 id="nextTitle"></h3><p id="nextText"></p>
             <a id="buyBags" class="btn" href="zakken.html"></a>
           </div>
-          <a class="btn btn--primary" href="#advies" id="toAdvice">Bekijk mijn zakkenadvies <span aria-hidden="true">↓</span></a>
         </div>
       </div></div>
-    </section>
-
-    <!-- ───────────── Zakkenadvies ───────────── -->
-    <section class="section" id="advies" hidden>
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Zoveel zakken heb je nodig</h2>
-          <p class="lede" id="adviceLede">We rekenen met de waterhoogte tegen je gevel bij de gekozen bui. Pas de openingen aan zodat het klopt met jouw huis.</p>
-        </div>
-        <div class="notice notice--danger" id="deepNotice" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.500 17H2.500z"/><path d="M12 10v5M12 17.600v.400"/></svg>
-          <div>
-            <strong id="deepTitle">Dit houden zakken niet tegen.</strong>
-            <p id="deepText"></p>
-          </div>
-        </div>
-
-        <div class="advice">
-          <div class="advice__config">
-            <figure class="scene" id="scene">
-              <svg viewBox="0 0 560 400" role="img" aria-labelledby="sceneTitle" preserveAspectRatio="xMidYMax slice">
-                <title id="sceneTitle">Doorsnede van een voordeur: buiten staat water, zakken voor de deur houden het tegen.</title>
-                <defs>
-                  <clipPath id="clipOut"><rect x="0" y="0" width="341" height="330"/></clipPath>
-                  <clipPath id="clipIn"><rect x="347" y="60" width="213" height="270"/></clipPath>
-                </defs>
-
-                <!-- binnen -->
-                <rect class="sc-inside" x="347" y="60" width="213" height="270"/>
-                <g class="sc-deco">
-                  <path d="M452 60v40"/>
-                  <path class="sc-deco__fill" d="M432 118a20 20 0 0 1 40 0z"/>
-                  <rect x="474" y="284" width="64" height="46" rx="4"/>
-                  <path d="M474 304h64"/>
-                  <path class="sc-deco__fill" d="M497 284v-10h18v10z"/>
-                  <path d="M506 274c-2-16-14-20-18-30M506 274c0-18 6-28 4-42M506 274c4-14 16-16 20-26"/>
-                  <rect class="sc-deco__fill" x="366" y="326" width="52" height="4" rx="2"/>
-                </g>
-                <text class="sc-tag" x="372" y="86">binnen</text>
-                <text class="sc-tag" x="40" y="26">buiten</text>
-
-                <!-- meetlat -->
-                <g class="sc-ruler">
-                  <path d="M22 42V330"/>
-                  <path d="M22 318h5M22 306h5M22 294h5M22 282h5M22 258h5M22 246h5M22 234h5M22 222h5M22 198h5M22 186h5M22 174h5M22 162h5M22 138h5M22 126h5M22 114h5M22 102h5M22 78h5M22 66h5M22 54h5"/>
-                  <path class="sc-ruler__major" d="M22 270h10M22 210h10M22 150h10M22 90h10"/>
-                  <text x="36" y="273.500">50</text>
-                  <text x="36" y="213.500">100</text>
-                  <text x="36" y="153.500">150</text>
-                  <text x="36" y="93.500">200 cm</text>
-                </g>
-
-                <!-- fiets, voor de schaal -->
-                <g class="sc-bike">
-                  <circle cx="160" cy="296" r="34"/>
-                  <circle cx="250" cy="296" r="34"/>
-                  <path d="M160 296l28-48h51l11 48M188 248l13 48h-41M201 296l38-48M239 248l-4-14h12M180 248h18"/>
-                </g>
-
-                <!-- water buiten -->
-                <g clip-path="url(#clipOut)">
-                  <g class="sc-level" id="scLevelOut">
-                    <rect class="sc-water" x="0" y="330" width="341" height="420"/>
-                    <g transform="translate(0 330)">
-                      <g class="sc-wave">
-                        <g class="sc-wave__amp">
-                          <path class="sc-water" d="M-60 0q15-5 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V8H-60z"/>
-                          <path class="sc-waterline" d="M-60 0q15-5 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/>
-                        </g>
-                      </g>
-                    </g>
-                  </g>
-                </g>
-
-                <!-- water binnen (alleen als de stapel te laag is) -->
-                <g clip-path="url(#clipIn)" class="sc-flood" id="scFlood">
-                  <g class="sc-level" id="scLevelIn">
-                    <rect class="sc-water" x="347" y="330" width="213" height="420"/>
-                    <path class="sc-waterline" d="M347 330h213"/>
-                  </g>
-                </g>
-
-                <!-- grond, muur, deur -->
-                <rect class="sc-ground" x="0" y="330" width="560" height="70"/>
-                <path class="sc-groundline" d="M0 330h560"/>
-                <path class="sc-wall" d="M334 20h226v40H360v18h-26z"/>
-                <rect class="sc-door" x="341" y="78" width="6" height="252" rx="1"/>
-                <rect class="sc-door" x="335" y="202" width="6" height="3" rx="1.500"/>
-
-                <!-- zakken (door JS getekend) -->
-                <g id="scBags"></g>
-
-                <!-- waterstand-label -->
-                <g class="sc-level" id="scLevelLabel">
-                  <path class="sc-mark" d="M14 330h18"/>
-                  <text class="sc-depth" id="scDepth" x="66" y="318">12 cm</text>
-                </g>
-              </svg>
-              <figcaption class="scene__cap" id="sceneCap">Voorbeeld: 12 cm water buiten, binnen blijft het droog.</figcaption>
-            </figure>
-            <div class="card">
-              <div class="card__head">
-                <h3>Waterhoogte</h3>
-                <output class="pill" id="depthOut" for="depthRange">20 cm</output>
-              </div>
-              <input class="range" id="depthRange" type="range" min="0" max="50" step="1" value="20" aria-label="Waterhoogte in centimeters">
-              <div class="range__scale" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 cm</span></div>
-              <p class="hint" id="depthHint">Schuif om met een andere waterhoogte te rekenen.</p>
-            </div>
-
-            <div class="card">
-              <div class="card__head">
-                <h3>Openingen die je wilt afsluiten</h3>
-              </div>
-              <ul class="openings" id="openings"></ul>
-              <p class="add__label">Opening toevoegen</p>
-              <div class="add" id="addOpening"></div>
-            </div>
-
-          </div>
-
-          <aside class="summary" aria-live="polite">
-            <div class="summary__visual" id="stackVisual" aria-hidden="true"></div>
-            <p class="summary__count"><strong id="sumBags">0</strong> <span>zakken</span></p>
-            <p class="summary__meta" id="sumMeta"></p>
-            <ul class="summary__lines" id="sumLines"></ul>
-
-            <fieldset class="seg" id="colorSeg">
-              <legend>Welke zak?</legend>
-              <label><input type="radio" name="color" value="zwart" checked><span><i class="dot dot--zwart"></i>Met handvatten <small>zwart</small></span></label>
-              <label><input type="radio" name="color" value="wit"><span><i class="dot dot--wit"></i>Zonder handvatten <small>wit</small></span></label>
-            </fieldset>
-
-            <div class="summary__price">
-              <span>Prijs</span>
-              <strong id="sumPrice">€ 0</strong>
-            </div>
-            <p class="hint" id="sumPriceHint">€ 9,99 per zak</p>
-            <a class="btn btn--primary btn--block" href="zakken.html" id="adviceCta">Bekijk onze waterzakken</a>
-            <p class="fineprint">Dit is een schatting. De maten van een opgezwollen zak meten we nog exact na.</p>
-          </aside>
-        </div>
-      </div>
     </section>
 
     <!-- ───────────── Waarom ───────────── -->
@@ -326,7 +180,7 @@
             </figcaption>
           </figure>
           <figure class="versus__item versus__item--us reveal">
-            <img src="assets/img/opslag-1.png" width="2400" height="1792" loading="lazy" alt="Een opgeruimde gangkast met een stapel plat verpakte Waterwal-zakken op de plank">
+            <img src="assets/img/opslag-1.webp" width="2400" height="1792" loading="lazy" alt="Een opgeruimde gangkast met een stapel plat verpakte Waterwal-zakken op de plank">
             <figcaption>
               <h3>20 Waterwal-zakken</h3>
               <ul class="list list--plus">
@@ -434,8 +288,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=ww12"></script>
-  <script src="assets/js/main.js?v=ww12"></script>
+  <script src="assets/js/config.js?v=ww15"></script>
+  <script src="assets/js/main.js?v=ww15"></script>
 
   <script src="assets/js/hero-video.js"></script>
   <script src="assets/js/kijktips.js"></script>

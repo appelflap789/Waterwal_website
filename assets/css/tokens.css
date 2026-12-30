@@ -1,9 +1,5 @@
-/* Waterwal — design tokens.
-   Dit blok is wat het ?tune-paneel aanstuurt. Open de site met ?tune achter het adres,
-   draai aan de knoppen, klik "Exporteer tokens" en plak het resultaat over het
-   blok tussen TUNE:START en TUNE:END heen. De rest van de site volgt vanzelf. */
+/* Waterwal — design tokens: kleuren, letters, vormen. De rest van de site volgt vanzelf. */
 
-/* TUNE:START */
 :root {
   /* merkkleur (HSL, zodat de tinten ervan worden afgeleid) */
   --p-h: 163;
@@ -35,29 +31,18 @@
   --r: 14px;
   --shadow-a: 0.1;
   --density: 1;
-
-  /* waterlijn */
-  --wave-amp: 1;
-  --wave-speed: 5s;
-  --rise-ms: 1400ms;
 }
-/* TUNE:END */
 
 :root {
   /* afgeleide kleuren */
   --primary: hsl(var(--p-h) var(--p-s) var(--p-l));
   --primary-strong: hsl(var(--p-h) var(--p-s) calc(var(--p-l) - 6%));
   --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--surface));
-  --primary-line: color-mix(in srgb, var(--primary) 28%, var(--surface));
-  --water-soft: color-mix(in srgb, var(--water) 16%, var(--surface));
   --focus: color-mix(in srgb, var(--water) 70%, var(--primary));
 
   /* betekeniskleuren */
-  --ok: #2d8a63;
-  --warn: #c58a0a;
   --danger: #c4442f;
   --danger-soft: color-mix(in srgb, var(--danger) 10%, var(--surface));
-  --warn-soft: color-mix(in srgb, var(--warn) 14%, var(--surface));
 
   /* 4-punts ritme */
   --u: 4px;
@@ -70,7 +55,6 @@
   --s-8: calc(var(--u) * 8);
   --s-10: calc(var(--u) * 10);
   --s-12: calc(var(--u) * 12);
-  --s-16: calc(var(--u) * 16);
   --section-y: calc(clamp(64px, 9vw, 128px) * var(--density));
 
   /* zes lettergroottes */
@@ -93,9 +77,6 @@
 
   /* tekening */
   --scene-sky: color-mix(in srgb, var(--water) 7%, var(--surface));
-  --scene-inside: color-mix(in srgb, var(--warn) 9%, var(--surface));
-  --scene-wall: var(--ink);
-  --scene-ground: color-mix(in srgb, var(--ink) 22%, var(--bg));
 }
 
 @media (max-width: 720px) {

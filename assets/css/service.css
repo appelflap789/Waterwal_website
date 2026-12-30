@@ -21,9 +21,6 @@
 .contactForm .contactForm__note{font-size:14px;max-width:none}
 .contactForm__msg{font-size:15px;font-weight:600}
 .contactForm__msg:empty{display:none}
-#contactDone{outline:none}
-#contactDone h2{margin-top:0}
-.trialNote{background:#edf6f1;padding:12px 18px;border-radius:14px}
 @media(max-width:900px){
  .helpIntro{grid-template-columns:1fr}
 }

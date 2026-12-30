@@ -4,16 +4,11 @@
 .outcome__grid{display:block}
 #result{padding:0;overflow:hidden;box-shadow:0 12px 42px #164c3610}
 #result #mapCard:not([hidden]){display:block;padding:0;margin:0;border-radius:0;box-shadow:none}
-#chips .chip__dot{display:none}
 #map .leaflet-tile-pane{filter:saturate(.76)}
 #map .leaflet-control-zoom{border:none;margin:16px;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #14352b30}
 #map .leaflet-control-zoom a{width:38px;height:38px;line-height:38px;color:#0c483e}
 .locate{position:absolute;right:16px;bottom:40px;z-index:2;background:white;display:grid;place-items:center;border:0;border-radius:12px;color:#07483f;box-shadow:0 3px 14px #14352b30;width:38px;height:38px;cursor:pointer}
 #map .map__pin{background:#053d34;border:3px solid #fff;box-shadow:0 0 0 6px #baf476aa,0 2px 14px #0006}
-#chips{margin:0;background:white;box-shadow:0 3px 14px #14352b20;padding:5px;border-radius:16px;display:grid;gap:3px}
-#result #chips button{padding:10px;display:flex;gap:4px;justify-content:center;flex-direction:column;align-items:center;border-radius:12px}
-#chips .chip__name{font-size:14px}
-#chips .chip__depth{font-size:18px}
 #resRisk{font-family:var(--font-body);font-size:13px;font-weight:700}
 .waterPanel{background:#04473d;font-family:var(--font-body)}
 #resValue{font-size:54px}
@@ -22,7 +17,6 @@
 .waterPanel{position:static;isolation:auto;padding:0;background:none}
 .waterPanel svg{height:26px;opacity:.85}
 .reading{margin:0}
-#chips{width:320px}
 #result #map{height:clamp(310px,39vh,460px);margin:0;border-radius:0}
 .mapFooter{display:flex;align-items:center;padding:14px 24px;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 #result #mapKey,#result #mapCard .maptoggles,.mapFooter details{margin:0;padding:0;font-size:14px;border:0}
@@ -40,16 +34,12 @@
  #uitkomst .wrap{width:calc(100% - 24px)}
  .location button{font-size:13px}
  .location small{font-size:11px}
- #result #chips button{padding:7px;flex-direction:row;gap:6px}
- #chips .chip__name{font-size:12px}
- #chips .chip__depth{font-size:14px}
  .waterPanel svg{height:20px}
  #resValue{font-size:36px}
  .reading{margin:2px 0;font-size:17px}
  #resSub{font-size:13px}
  #resRisk{font-size:12px;padding:3px 10px}
  .waterSummary{display:block;padding:14px 14px 28px}
- #chips{width:100%;margin-top:10px}
  .mapFooter,#result .recommend{padding:14px 16px}
  #result #mapKey{font-size:13px}
  #result #mapCard .maptoggles{width:100%}
@@ -65,7 +55,7 @@
  .location small{text-transform:none;letter-spacing:0;font-size:13px}
  .location h2{font-size:19px;line-height:1.15;overflow-wrap:anywhere}
  #result{border-radius:22px}
- #chips,#nationalNotice,.waterPanel svg,#mapKey{display:none}
+ .waterPanel svg,#mapKey{display:none}
  .waterSummary{padding:14px 15px}
  .waterPanel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;border-radius:0}
  .reading{order:-1;font-size:18px;line-height:1.15}
