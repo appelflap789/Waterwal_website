@@ -1,0 +1,10 @@
+{
+  // De website zelf op Cloudflare. De losse Worker voor de wachtlijst staat in worker/.
+  // Deze repo is openbaar: zet hier nooit een token of account-ID in.
+  "name": "waterwal-website",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    // Wat niet online hoort, staat in .assetsignore
+    "directory": "."
+  }
+}

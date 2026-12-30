@@ -1,0 +1,10 @@
+# Alles overslaan, behalve wat de bezoeker nodig heeft
+/*
+!/*.html
+!/favicon.ico
+!/robots.txt
+!/sitemap.xml
+!/_headers
+!/_redirects
+!/assets
+!/images
