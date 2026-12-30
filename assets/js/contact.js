@@ -6,8 +6,7 @@
   var btn = document.getElementById('contactBtn');
   var done = document.getElementById('contactDone');
   var f = form.elements;
-  var label = btn.querySelector('.btn__label');
-  if (!C.CONTACT_DIRECT) label.textContent = 'Open in je mailprogramma';
+  document.getElementById('mailNote').hidden = !!C.CONTACT_DIRECT;
 
   function mailUrl(d) {
     return 'mailto:info@waterwal.nl?subject=' + encodeURIComponent(d.subject) +
@@ -32,7 +31,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = {
-      name: f.name.value.trim(), email: f.email.value.trim(), subject: f.subject.value,
+      name: f.name.value.trim(), email: f.email.value.trim(), subject: 'Bericht via waterwal.nl',
       message: f.message.value.trim(), website: f.website.value
     };
     var checks = [
@@ -44,7 +43,7 @@
     if (wrong.length) { say(wrong[0][2]); wrong[0][0].focus(); return; }
 
     if (!C.CONTACT_DIRECT) {
-      say('Je mailprogramma opent met je bericht. Verstuur het daar. Opent er niets? Mail dan zelf naar info@waterwal.nl.');
+      say('Opent je mailprogramma niet? Mail dan zelf naar info@waterwal.nl.');
       location.href = mailUrl(d);
       return;
     }
