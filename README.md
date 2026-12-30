@@ -8,7 +8,8 @@ Geen build-stap: open `index.html` in een browser. De site staat op GitHub Pages
 
 ```
 index.html               de pagina
-privacy.html             privacyverklaring (bevat nog [invulvelden])
+privacy.html             privacyverklaring
+contact.html             contactformulier en bedrijfsgegevens
 assets/css/tokens.css    ontwerpkeuzes: kleur, lettertype, afronding, golf
 assets/css/styles.css    opmaak van alle onderdelen
 assets/js/config.js      instellingen: zakmaten, prijs, scenario's, Worker-adres
@@ -74,7 +75,14 @@ npx wrangler deploy
    ```
 2. **Zakmaten meten.** Alle maten in `BAG` in `assets/js/config.js` zijn aannames (60 cm lang,
    12 cm per laag, stapel tot 60 cm). Het advies en de tekeningen rekenen ermee.
-3. **Privacyverklaring invullen.** Bedrijfsnaam, KvK-nummer en contactadres in `privacy.html`.
+3. **Bedrijfsgegevens aanvullen.** Btw-id en telefoonnummer op `contact.html`. Naam bij de KvK en
+   vestigingsadres staan er op verzoek van de eigenaar niet op (30 december 2026).
+   **Contactformulier direct laten versturen.** Nu opent het formulier het mailprogramma van de
+   bezoeker. Zo laat je de site zelf versturen:
+   1. Zorg dat info@waterwal.nl mail ontvangt en verifieer het adres als afzender in Brevo.
+   2. Zet `BREVO_API_KEY` in de Worker (zie punt 1) en rol de Worker opnieuw uit.
+   3. Zet `CONTACT_DIRECT: true` in `assets/js/config.js`.
+   4. Noem in `privacy.html` dat Cloudflare en Brevo ook contactberichten doorgeven.
 4. **Licentie van de LIWO-data nagaan** en de bronvermelding in de footer zo nodig aanpassen.
 5. **Publiceren.** Het werk staat op de branch `makeover`. Pas na samenvoegen met `main` en een
    push staat het op waterwal.eu.

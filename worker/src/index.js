@@ -3,12 +3,14 @@
  *
  *   GET  /risk?lat=..&lon=..   waterdiepte per overstromingsscenario (LIWO) + type gebied (PDOK)
  *   POST /subscribe            wachtlijst-inschrijving -> Brevo (alleen als BREVO_API_KEY is gezet)
+ *   POST /contact              contactformulier -> mail via Brevo (alleen als BREVO_API_KEY is gezet)
  *
  * Geen geheimen in deze file. Secrets zet je met `npx wrangler secret put <NAAM>`:
  *   BREVO_API_KEY            (verplicht voor /subscribe)
  *   BREVO_LIST_ID            (verplicht voor /subscribe, getal)
  *   BREVO_DOI_TEMPLATE_ID    (optioneel: template voor double opt-in; zonder = direct op de lijst)
  *   BREVO_REDIRECT_URL       (optioneel, standaard https://waterwal.nl/?bevestigd=1)
+ *   CONTACT_EMAIL            (optioneel, standaard info@waterwal.nl; moet in Brevo een geverifieerde afzender zijn)
  */
 
 const LIWO_WMS = 'https://basisinformatie-overstromingen.nl/liwo/geoserver/wms';
@@ -247,6 +249,50 @@ async function handleSubscribe(request, env) {
   return json({ ok: true, doi }, 200, cors);
 }
 
+async function handleContact(request, env) {
+  const cors = corsHeaders(request);
+  if (!cors['Access-Control-Allow-Origin']) return json({ error: 'origin niet toegestaan' }, 403, cors);
+  if (!env.BREVO_API_KEY) return json({ error: 'not_configured' }, 503, cors);
+  let data;
+  try {
+    data = await request.json();
+  } catch (err) {
+    return json({ error: 'ongeldige invoer' }, 400, cors);
+  }
+  if (!data || typeof data !== 'object') return json({ error: 'ongeldige invoer' }, 400, cors);
+  if (data.website) return json({ ok: true }, 200, cors); // honeypot
+
+  const oneLine = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+  const name = oneLine(data.name);
+  const email = oneLine(data.email);
+  const subject = oneLine(data.subject) || 'Bericht';
+  const message = String(data.message || '').trim();
+  if (!name || name.length > 100 || !EMAIL_RE.test(email) || email.length > 254
+    || subject.length > 100 || !message || message.length > 4000) {
+    return json({ error: 'ongeldige invoer' }, 400, cors);
+  }
+
+  const inbox = env.CONTACT_EMAIL || 'info@waterwal.nl';
+  let res;
+  try {
+    res = await fetchWithTimeout('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'Contactformulier Waterwal', email: inbox },
+        to: [{ email: inbox }],
+        replyTo: { email, name },
+        subject: `Contactformulier: ${subject}`,
+        textContent: `Naam: ${name}\nE-mail: ${email}\nOnderwerp: ${subject}\n\n${message}`,
+      }),
+    });
+  } catch (err) {
+    return json({ error: 'maildienst niet bereikbaar' }, 502, cors);
+  }
+  if (!res.ok) return json({ error: 'versturen mislukt' }, 502, cors);
+  return json({ ok: true }, 200, cors);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -255,6 +301,7 @@ export default {
     }
     if (url.pathname === '/risk' && request.method === 'GET') return handleRisk(request, ctx);
     if (url.pathname === '/subscribe' && request.method === 'POST') return handleSubscribe(request, env);
+    if (url.pathname === '/contact' && request.method === 'POST') return handleContact(request, env);
     return json({ error: 'niet gevonden' }, 404, corsHeaders(request));
   },
 };

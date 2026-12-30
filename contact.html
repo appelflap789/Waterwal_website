@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/shop.css">
 <link rel="stylesheet" href="assets/css/store.css">
-  <link rel="stylesheet" href="assets/css/service.css">
+  <link rel="stylesheet" href="assets/css/service.css?v=2">
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -44,16 +44,51 @@
   <main id="inhoud" class="wrap helpPage">
     <section class="helpIntro">
       <div>
-        <p class="helpLabel">Contact</p>
         <h1>Hoe kunnen we je helpen?</h1>
-        <p>Twijfel je welke waterzak bij je past of heb je een vraag over de kaart? Mail ons gerust.</p>
+        <p>Twijfel je welke waterzak bij je past of heb je een vraag over de kaart? Vul het formulier in of mail ons.</p>
+        <dl class="companyInfo">
+          <div><dt>E-mail</dt><dd><a href="mailto:info@waterwal.nl">info@waterwal.nl</a></dd></div>
+          <div><dt>KvK-nummer</dt><dd>73408042</dd></div>
+        </dl>
       </div>
-      <div class="helpMail">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-          <rect x="4" y="9" width="40" height="30" rx="6"/><path d="m5 13 16 12q3 2 6 0l16-12"/>
-        </svg>
-        <a href="mailto:info@waterwal.nl">info@waterwal.nl <span aria-hidden="true">↗</span></a>
-        <p>Opent je mailprogramma. Je kunt het adres ook kopiëren.</p>
+      <div class="contactCard">
+        <form id="contactForm" class="contactForm" novalidate>
+          <h2>Stuur ons een bericht</h2>
+          <div class="field">
+            <label for="cName">Naam</label>
+            <input id="cName" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="contactMsg">
+          </div>
+          <div class="field">
+            <label for="cEmail">E-mailadres</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="contactMsg">
+          </div>
+          <div class="field">
+            <label for="cSubject">Onderwerp</label>
+            <select id="cSubject" name="subject">
+              <option>Vraag over waterzakken</option>
+              <option>Vraag over de adrescheck</option>
+              <option>Wachtlijst</option>
+              <option>Mijn gegevens en privacy</option>
+              <option>Zakelijk of samenwerking</option>
+              <option>Iets anders</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cMessage">Bericht</label>
+            <textarea id="cMessage" name="message" rows="6" maxlength="4000" required aria-describedby="contactMsg"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="contactForm__note">We gebruiken je gegevens om je vraag te beantwoorden. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+          <button class="btn btn--primary btn--block" type="submit" id="contactBtn">
+            <span class="btn__label">Verstuur bericht</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p class="contactForm__msg" id="contactMsg" role="status"></p>
+        </form>
+        <div id="contactDone" tabindex="-1" hidden>
+          <h2>Je bericht is verstuurd.</h2>
+          <p>We antwoorden op het e-mailadres dat je hebt ingevuld.</p>
+        </div>
       </div>
     </section>
     <h2>Veelgestelde vragen</h2>
@@ -68,6 +103,7 @@
       <div>
         <p class="brand brand--footer"><span class="brand__word">Waterwal</span></p>
         <p><a href="mailto:info@waterwal.nl">info@waterwal.nl</a></p>
+        <p>KvK 73408042</p>
       </div>
       <nav class="serviceLinks" aria-label="Service">
         <a href="contact.html">Contact</a>
@@ -77,4 +113,6 @@
       </nav>
     </div>
   </footer>
+  <script src="assets/js/config.js?v=2"></script>
+  <script src="assets/js/contact.js"></script>
 </body></html>

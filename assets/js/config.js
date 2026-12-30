@@ -1,7 +1,11 @@
 /* Waterwal — instellingen. Alles wat je zonder programmeren wilt aanpassen staat hier. */
 window.WATERWAL = {
-  // Cloudflare Worker (zie worker/). Wordt alleen nog gebruikt voor /subscribe (wachtlijst).
+  // Cloudflare Worker (zie worker/). Wordt gebruikt voor /subscribe (wachtlijst) en /contact.
   WORKER_URL: 'https://waterwal-risk.waterwal.workers.dev',
+
+  // Contactformulier. false = het mailprogramma van de bezoeker opent met het bericht erin.
+  // true = de site verstuurt het bericht zelf via de Worker. Zet dit pas aan na de stappen in README.md.
+  CONTACT_DIRECT: false,
 
   // Zakkenadvies ("Zoveel zakken heb je nodig") na de adrescheck.
   // Staat voorlopig UIT. Zet op true om het weer te tonen; de sectie zelf staat nog gewoon in index.html.
