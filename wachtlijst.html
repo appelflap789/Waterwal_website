@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waterwal · Wachtlijst</title>
+  <meta name="description" content="Ontvang een e-mail zodra de verkoop van Waterwal start.">
+  <meta name="theme-color" content="#0b5943">
+  <meta property="og:title" content="Wachtlijst">
+  <meta property="og:description" content="Ontvang een e-mail zodra de verkoop van Waterwal start.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image" content="assets/img/hero-deur.webp">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/shop.css?v=ww13">
+<link rel="stylesheet" href="assets/css/store.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/service.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/header.css">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap site-header__in">
+      <a class="brand" href="index.html" aria-label="Waterwal home">
+        <span class="brand__logo" aria-hidden="true"><img src="assets/img/logo.png" width="256" height="256" alt=""></span>
+        <span class="brand__word">Waterwal</span>
+      </a>
+      <nav class="nav" aria-label="Hoofdmenu">
+        <a href="index.html#check">Check je adres</a>
+        <a href="index.html#zo-werkt-het">Zo werkt het</a>
+        <a href="index.html#vragen">Vragen</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="waterproducten.html">Producten</a>
+    </div>
+  </header>
+
+
+  <main id="inhoud">
+    <!-- ───────────── Wachtlijst ───────────── -->
+    <section class="section band" id="wachtlijst">
+      <div class="wrap band__grid">
+        <div class="section__head">
+          <h1>Als eerste weten wanneer Waterwal te koop is?</h1>
+          <p class="lede">We zijn nog niet open. Laat je e-mailadres achter en we mailen je zodra de verkoop start.</p>
+        </div>
+        <div>
+        <form class="waitlist" id="waitForm" novalidate>
+          <div class="waitlist__row">
+            <div class="field">
+              <label for="email">E-mailadres</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="naam@voorbeeld.nl" required aria-describedby="waitMsg">
+            </div>
+            <button class="btn btn--light" type="submit" id="waitBtn">
+              <span class="btn__label">Zet me op de wachtlijst</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="checkbox">
+            <input type="checkbox" id="consent" required>
+            <span>Ja, mail me als Waterwal te koop is. Ik heb de <a href="privacy.html">privacyverklaring</a> gelezen.</span>
+          </label>
+          <p class="waitlist__msg" id="waitMsg" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="waitlist__done" id="waitDone" hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.500 24.500l6.500 6.500 13-14"/></svg>
+          <h3 id="waitDoneTitle">Je staat erop.</h3>
+          <p id="waitDoneText">We mailen je zodra de verkoop start.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap site-footer__in">
+      <div>
+        <p class="brand brand--footer"><span class="brand__word">Waterwal</span></p>
+        <p><a href="mailto:info@waterwal.nl">info@waterwal.nl</a></p>
+        <p>KvK 73408042</p>
+      </div>
+      <nav class="serviceLinks" aria-label="Service">
+        <a href="contact.html">Contact</a>
+        <a href="index.html#vragen">Veelgestelde vragen</a>
+        <a href="privacy.html">Privacyverklaring</a>
+        <a href="wachtlijst.html">Wachtlijst</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="assets/js/config.js?v=ww12"></script>
+  <script src="assets/js/wachtlijst.js"></script>
+</body>
+</html>

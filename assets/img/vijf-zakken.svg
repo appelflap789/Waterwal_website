@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 158" fill="none">
+<defs>
+ <linearGradient id="fabric" x2="0" y2="1"><stop stop-color="#52645d"/><stop offset=".48" stop-color="#283d38"/><stop offset="1" stop-color="#102721"/></linearGradient>
+ <g id="bag">
+  <path d="M1 22Q6 16 6 8Q9 1 24 3Q40 0 58 3Q74 2 76 9L81 23Q63 27 39 25Q15 27 1 22Z" fill="url(#fabric)" stroke="#0c2821" stroke-width="1.5"/>
+  <path d="M8 11Q12 4 25 6L53 5M67 7L73 16M5 22Q34 25 77 22" stroke="#9bad9f" opacity=".55" stroke-linecap="round"/>
+  <path d="M7 9L15 15M72 10L63 17M10 20L20 17" stroke="#102721" opacity=".6"/>
+  <path d="M33 14h15" stroke="#c7ed8e" stroke-width="3" stroke-linecap="round"/>
+ </g>
+</defs>
+<path d="M53 128V6H247V128" fill="#dbe9d2"/>
+<path d="M78 128V0H222V128" fill="#fffdf3" stroke="#b8d2bb" stroke-width="2"/>
+<path d="M88 128V0H212V128" fill="#12604d"/>
+<path d="M100 0V36H200V0M100 101V49H143V101M157 101V49H200V101" stroke="#43816a" stroke-width="3"/>
+<path d="M183 24h21" stroke="#ffce72" stroke-width="5" stroke-linecap="round"/>
+<path d="M1 125H299" stroke="#bad1bb" stroke-width="2"/>
+<ellipse cx="150" cy="133" rx="131" ry="9" fill="#aecab6"/>
+<use href="#bag" x="30" y="106"/><use href="#bag" x="109" y="107"/><use href="#bag" x="188" y="106"/>
+<use href="#bag" x="69" y="83"/><use href="#bag" x="149" y="83"/>
+<path d="M15 145h44m10 5h20m90-6h60m8-5h32M3 134h18m91 17h36" stroke="#69b7b0" stroke-width="3" stroke-linecap="round"/>
+</svg>

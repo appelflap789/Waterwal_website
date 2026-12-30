@@ -95,6 +95,4 @@
 .cartRow button{font-size:22px;padding:4px 10px}
 #continue{margin-top:20px}
 body:has(dialog[open]){overflow:hidden}
-@media(max-width:760px){.how,.collection{grid-template-columns:1fr}.site-header__in{gap:8px;justify-content:space-between}.brand__word{font-size:1.25rem}.site-header .btn--sm{font-size:14px;padding:10px 12px}.collection .photo{aspect-ratio:auto}}
-@media(max-width:360px){.brand__logo{display:none}}
-@media(min-width:901px) and (max-width:1000px){.nav a{padding:6px;font-size:14px}}
+@media(max-width:760px){.how,.collection{grid-template-columns:1fr}.brand__word{font-size:1.25rem}.collection .photo{aspect-ratio:auto}}

@@ -11,15 +11,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:image" content="assets/img/zak-zwart.webp">
-  <link rel="icon" href="assets/img/logo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/shop.css">
-<link rel="stylesheet" href="assets/css/store.css">
-  <link rel="stylesheet" href="assets/css/service.css?v=2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/shop.css?v=ww13">
+<link rel="stylesheet" href="assets/css/store.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/service.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/header.css">
 </head>
 <body>
   <a class="skip" href="#winkel">Naar de inhoud</a>
@@ -36,11 +37,11 @@
         <a href="index.html#vragen">Vragen</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <a class="btn btn--primary btn--sm" href="waterproducten.html">Waterproducten</a>
+      <a class="btn btn--primary btn--sm" href="waterproducten.html">Producten</a>
     </div>
   </header>
 
-  <main class="store" id="winkel"><div class="trail"><a href="waterproducten.html">← Alle waterproducten</a><button id="openCart">Winkelwagen (0)</button></div>
+  <main class="store" id="winkel"><div class="trail"><a href="waterproducten.html">← Producten</a><button id="openCart">Winkelwagen (0)</button></div>
 <div class="detail">
 <section aria-label="Productfoto’s">
 <div class="stage"><img id="photo" src="assets/img/zak-zwart.webp" alt="Zwarte waterzak"></div>
@@ -51,24 +52,47 @@
 <section class="options">
 <h1>Waterzakken</h1>
 <p>Plat in de kast, klaar voor een flinke bui. De zakken zwellen in 3 tot 4 minuten op in zoet water.</p>
+<div class="unitPrice"><strong>€ 9,99</strong> per zak · incl. btw</div>
 <form id="order">
 <fieldset><legend>Uitvoering</legend>
 <label><input name="color" type="radio" value="zwart" checked><i></i><span>Zwart<small>Met handvatten</small></span></label>
 <label><input name="color" type="radio" value="wit"><i></i><span>Wit<small>Zonder handvatten</small></span></label></fieldset>
-<fieldset id="packs"><legend>Kies je pakket <small>€ 10 per zak</small></legend></fieldset>
-<div class="bill"><label for="qty">Aantal zakken</label><div class="counter"><button type="button" aria-label="Eén minder">−</button><input id="qty" type="number" min="1" value="6" required><button type="button" aria-label="Eén meer">+</button></div></div>
-<div class="bill">Totaal <strong id="sum" aria-live="polite"></strong></div>
-<button class="btn btn--primary btn--block">In winkelwagen →</button>
-<p id="status">Proefwinkel · Richtprijzen, geen betaling of verzending.</p>
+<fieldset id="packs"><legend>Aantal</legend></fieldset>
+<div class="bill"><label for="qty">Aantal aanpassen</label><div class="counter"><button type="button" aria-label="Eén minder">−</button><input id="qty" type="number" min="1" value="5" required><button type="button" aria-label="Eén meer">+</button></div></div>
+<div class="totals">
+  <div class="bill">Totaal incl. btw <strong id="sum" aria-live="polite"></strong></div>
+  <div class="taxLine"><span id="net"></span> excl. btw <span aria-hidden="true">·</span> <span id="vat"></span> btw (21%)</div>
+</div>
+<button type="submit" class="btn addBag">
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+  In winkelwagen
+</button>
 </form>
-<details><summary>Gebruik en bewaren</summary>Bewaar de zakken droog in de verpakking. Leg ze voor je deur en giet er zoet water over. De zakken zijn voor eenmalig gebruik.</details>
-<details><summary>Wanneer kunnen waterzakken helpen?</summary>Als regenwater via de drempel naar binnen kan stromen, kunnen waterzakken helpen. <a href="index.html#check">Check je adres</a> om te zien hoe hoog het water bij een zware bui tegen je gevel kan komen.</details>
-<a class="link" href="index.html#wachtlijst">Mail me zodra de verkoop start</a>
-</section></div></main><dialog id="cart" aria-labelledby="cartTitle">
+</section></div>
+<section class="productFacts" aria-labelledby="infoTitle">
+  <div>
+    <h2 id="infoTitle">Productinformatie</h2>
+    <p>De waterzak heeft een buitenlaag van niet-geweven stof. Binnenin zitten korrels van natriumpolyacrylaat. Die nemen zoet water op en vormen een gel die de zak zijn gewicht geeft.</p>
+    <dl>
+      <div><dt>Inhoud</dt><dd>10 liter per zak</dd></div>
+      <div><dt>Opzweltijd</dt><dd>3 tot 4 minuten in zoet water</dd></div>
+      <div><dt>Uitvoering</dt><dd>Zwart met handvatten of wit zonder handvatten</dd></div>
+      <div><dt>Gebruik</dt><dd>Eenmalig</dd></div>
+    </dl>
+    <h3>Gebruik en bewaren</h3>
+    <p>Bewaar de zakken droog in de gesloten vacuümverpakking. Haal ze bij gebruik uit de verpakking en leg ze tegen elkaar voor de drempel. Giet er zoet water over en laat ze opzwellen.</p>
+    <p>De zakken kunnen instromend regenwater afremmen. Ze sluiten een opening niet volledig waterdicht af.</p>
+  </div>
+  <video controls playsinline preload="none" poster="assets/video/waterwal-uitleg.jpg" width="720" height="1280" aria-label="Waterwal legt uit hoe de waterzak werkt">
+    <source src="assets/video/waterwal-uitleg.mp4" type="video/mp4">
+    <a href="assets/video/waterwal-uitleg.mp4">Bekijk de uitlegvideo</a>
+  </video>
+</section></main><dialog id="cart" aria-labelledby="cartTitle">
 <form method="dialog"><button class="dismiss" aria-label="Sluiten">×</button></form>
 <h2 id="cartTitle">Winkelwagen</h2>
 <div id="items"></div>
-<div class="bill">Subtotaal <strong id="subtotal"></strong></div>
+<div class="bill">Totaal incl. btw <strong id="subtotal"></strong></div>
+<p class="taxLine" id="cartTax"></p>
 <p id="message" role="status">Proefversie · Geen betaling of verzending.</p>
 <button class="btn btn--primary btn--block" id="finish">Plaats proefbestelling →</button>
 <button class="link" id="continue">Verder winkelen</button>
@@ -84,8 +108,8 @@
         <a href="contact.html">Contact</a>
         <a href="index.html#vragen">Veelgestelde vragen</a>
         <a href="privacy.html">Privacyverklaring</a>
-        <a href="index.html#wachtlijst">Wachtlijst</a>
+        <a href="wachtlijst.html">Wachtlijst</a>
       </nav>
     </div>
   </footer>
-<script src="assets/js/shop.js?v=2"></script></body></html>
+<script src="assets/js/shop.js?v=ww12"></script></body></html>

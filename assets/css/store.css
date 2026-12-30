@@ -89,3 +89,58 @@
  #result #mapCard h3{order:-2;margin-bottom:10px}
  #result #map{order:-1;height:clamp(230px,33svh,340px);flex:none}
 }
+
+.assortment .shelf{margin-top:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:36px 26px}
+.catalogItem .stage{aspect-ratio:1.16;background:#eef4f0;border-radius:18px}
+.catalogItem .stage img{transition:transform .22s}
+.catalogItem:hover img{transform:scale(1.035)}
+.catalogText{padding:18px 2px;font-size:15px;color:var(--ink-2)}
+.catalogText h2{display:flex;align-items:center;justify-content:space-between;font-size:27px;color:var(--ink)}
+.catalogText h2 span{color:var(--primary)}
+.catalogText p{margin:5px 0 12px}
+.catalogText strong,.unitPrice strong{font:750 24px/1.2 var(--font-head);color:var(--ink)}
+.unitPrice{font-size:15px;color:var(--ink-2)}
+.unitPrice strong{font-size:28px;margin-right:5px}
+.store .options>p{margin-bottom:14px}
+.store fieldset{border:0;min-width:0;margin:18px 0}
+.store fieldset label{border-radius:11px}
+.store #packs label{padding:10px 3px}
+.store .bill{font-size:16px}
+.store .counter{border-color:#b9ccc2;overflow:hidden}
+.counter button{width:44px;height:44px}
+.counter button:hover{background:#e8f4ed}
+.totals{border-top:1px solid var(--line);margin:18px 0;padding-top:14px}
+.totals .bill{margin:0}
+#sum{font:750 30px/1.2 var(--font-head)}
+.taxLine{font-size:14px;color:var(--ink-2);text-align:right;margin-top:3px}
+.store .addBag{width:100%;background:#ffbf43;color:#14352a;gap:12px;font-size:19px;font-weight:750;border-radius:14px;min-height:58px;border:0}
+.store .addBag:hover{background:#ffb021}
+.productFacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,31%);gap:8%;align-items:center;margin-top:68px;padding:clamp(22px,4vw,54px);border-radius:24px;background:#eff5ef}
+.productFacts h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em}
+.productFacts dl{font-size:16px;margin:26px 0}
+.productFacts dl div{display:grid;grid-template-columns:32% auto;gap:14px;padding:13px 0;border-top:1px solid #c9dbd1}
+.productFacts dl div:last-child{border-bottom:1px solid #c9dbd1}
+.productFacts dt{font-weight:700}
+.productFacts dd{margin:0}
+.productFacts h3{font-size:23px}
+.productFacts video{border-radius:18px;display:block;width:100%;height:auto;aspect-ratio:9/16;background:#053d34;max-width:330px;justify-self:center}
+@media(max-width:760px){
+ .productFacts{grid-template-columns:1fr;gap:16px;margin-top:36px}
+ .productFacts dl div{grid-template-columns:1fr;gap:3px}
+ .store .addBag{min-height:54px}
+ .store .counter button{width:40px}
+ #cart .cartRow{gap:6px}
+ .taxLine{font-size:13px}
+}
+@media(max-width:360px){#packs label{font-size:13px}.store .bill{font-size:14px}}
+/* Eén product krijgt de volle breedte tot de collectie groeit. */
+@media(min-width:761px){
+ .shelf .catalogItem:only-child{grid-column:1/-1;display:grid;grid-template-columns:52% 1fr;align-items:center;background:#eef4f0;border-radius:22px;overflow:hidden}
+ .catalogItem:only-child .stage{aspect-ratio:1.55;border-radius:0}
+ .catalogItem:only-child .stage img{padding:4%}
+ .catalogItem:only-child .catalogText{padding:30px 12% 30px 5%}
+ .catalogItem:only-child h2{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.04em}
+ .catalogItem:only-child h2 span{background:#ffbf43;border-radius:50%;display:grid;place-items:center;flex:none;width:48px;height:48px;font-size:26px;color:#14352a}
+ .catalogItem:only-child:hover h2 span{background:#ffad20}
+ .catalogItem:only-child p{font-size:17px;margin:12px 0 22px}
+}

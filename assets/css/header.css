@@ -1,0 +1,52 @@
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.site-header.is-stuck { border-bottom-color: var(--line); }
+.site-header__in { display: flex; align-items: center; gap: var(--s-6); min-height: 68px; }
+.nav { display: flex; gap: var(--s-1); }
+.nav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; font-size: 0.94rem; font-weight: 500; color: var(--ink-2); transition: background-color 0.15s, color 0.15s; }
+.nav a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+@media (max-width: 900px) { .nav { display: none; } }
+.brand__logo { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; }
+.brand__logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); }
+.nav a { color: var(--ink); font-size: 1rem; }
+.site-header { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+
+/* Dezelfde kop op korte en lange pagina's, ook bij een klassieke scrollbar. */
+html{scrollbar-gutter:stable}
+.site-header .site-header__in{width:min(1180px,100% - 32px);min-height:68px}
+.site-header .btn--sm{min-height:44px;white-space:nowrap;transition:background-color .15s ease}
+.site-header .btn--sm:is(:hover,:active){transform:none;background:var(--primary-strong)}
+@media(max-width:760px){
+ .site-header{position:static}
+ html{scroll-padding-top:0}
+}
+
+/* Vaste maten houden de navigatie stabiel tijdens het laden van de lettertypen. */
+.site-header .site-header__in{height:68px}
+.site-header .brand{flex:none;gap:12px}
+.site-header .brand__word{font:750 25.6px/1 var(--font-head);letter-spacing:-.04em;width:116px}
+.site-header .brand__logo{width:48px;height:48px}
+.site-header .btn--sm{height:44px;width:118px;flex:none;padding:0 10px;font:700 15px/1 var(--font-body)}
+.site-header .nav a{font:500 16px/1.2 var(--font-body);text-align:center;white-space:nowrap}
+@media(min-width:901px){
+ .site-header .nav{display:grid;grid-template-columns:144px 134px 92px 96px;align-items:center}
+ .site-header .nav a{padding:10px 0}
+}
+@media(max-width:760px){
+ .site-header .brand__word{font-size:20px;width:92px}
+ .site-header .btn--sm{width:94px;font-size:14px}
+ .site-header .nav a{font-size:14px}
+}
+@media(max-width:420px){
+ .site-header .btn--sm{width:84px;font-size:13px}
+}
+
+.nav a[aria-current]{background:#e5f3eb}
+@media(max-width:900px){
+ .site-header .nav{display:flex}
+ .site-header .nav a:not([href="contact.html"]){display:none}
+ .site-header .nav a{padding:10px 2px;font-size:14px}
+ .site-header__in{gap:8px}
+}
+@media(max-width:420px){
+ .site-header .brand__logo{display:none}
+}

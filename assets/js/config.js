@@ -24,7 +24,7 @@ window.WATERWAL = {
     minBags: 6,          // kleinste advies
     helpLimitCm: 50,     // tot deze waterhoogte zeggen we "zakken kunnen helpen"
     rainDefaultCm: 20,   // waterhoogte waarmee we rekenen als het water te diep is of zonder adres
-    priceEUR: 10,        // prijs per zak
+    priceEUR: 9.99,        // prijs per zak
   },
 
   // ── Data: alleen de Klimaateffectatlas "waterdiepte bij hevige neerslag" ─────

@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Waterwal · Waterproducten</title>
+  <title>Waterwal · Producten</title>
   <meta name="description" content="Bekijk waterabsorberende zakken met en zonder handvatten. Vergelijk uitvoeringen en pakketten.">
   <meta name="theme-color" content="#0b5943">
-  <meta property="og:title" content="Waterproducten">
+  <meta property="og:title" content="Producten">
   <meta property="og:description" content="Bekijk waterabsorberende zakken met en zonder handvatten. Vergelijk uitvoeringen en pakketten.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:image" content="assets/img/hero-deur.webp">
-  <link rel="icon" href="assets/img/logo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/shop.css">
-<link rel="stylesheet" href="assets/css/store.css">
-  <link rel="stylesheet" href="assets/css/service.css?v=2">
+  <link rel="stylesheet" href="assets/css/styles.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/shop.css?v=ww13">
+<link rel="stylesheet" href="assets/css/store.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/service.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/header.css">
 </head>
 <body>
   <a class="skip" href="#winkel">Naar de inhoud</a>
@@ -36,22 +37,28 @@
         <a href="index.html#vragen">Vragen</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <a class="btn btn--primary btn--sm" href="waterproducten.html">Waterproducten</a>
+      <a class="btn btn--primary btn--sm" href="waterproducten.html">Producten</a>
     </div>
   </header>
 
   <main id="winkel" class="store assortment">
 <div class="trail"><a href="index.html">← Home</a><button id="openCart">Winkelwagen (0)</button></div>
-<h1>Waterproducten</h1>
-<p>Welke waterzak past bij jou? Beide uitvoeringen zwellen in 3 tot 4 minuten op in zoet water.</p>
-<p class="trialNote">De winkel draait op proef. <a href="index.html#wachtlijst">Mail me zodra ik kan bestellen →</a></p>
-<div class="shelf"><a href="zakken.html?kleur=zwart"><div class="stage"><img src="assets/img/zak-zwart.webp" alt="Waterzak zwart"></div>
-<h2>Waterzak met handvatten <span>→</span></h2><p>Makkelijker te verplaatsen als de zak al vol water zit.</p><strong>€ 10 per zak</strong> · richtprijs</a><a href="zakken.html?kleur=wit"><div class="stage"><img src="assets/img/zak-wit.webp" alt="Waterzak wit"></div>
-<h2>Waterzak zonder handvatten <span>→</span></h2><p>Voor als je de zak meteen op de juiste plek legt.</p><strong>€ 10 per zak</strong> · richtprijs</a></div><aside>Zijn waterzakken zinvol voor jouw huis? <a class="link" href="index.html#check">Check je adres →</a></aside></main><dialog id="cart" aria-labelledby="cartTitle">
+<h1>Producten</h1>
+<div class="shelf">
+  <a class="catalogItem" href="zakken.html">
+    <div class="stage"><img src="assets/img/zak-zwart.webp" alt="Zwarte Waterwal waterzakken"></div>
+    <div class="catalogText">
+      <h2>Waterzakken <span aria-hidden="true">→</span></h2>
+      <p>10 liter per zak · Met of zonder handvatten</p>
+      <strong>€ 9,99</strong> per zak
+    </div>
+  </a>
+</div></main><dialog id="cart" aria-labelledby="cartTitle">
 <form method="dialog"><button class="dismiss" aria-label="Sluiten">×</button></form>
 <h2 id="cartTitle">Winkelwagen</h2>
 <div id="items"></div>
-<div class="bill">Subtotaal <strong id="subtotal"></strong></div>
+<div class="bill">Totaal incl. btw <strong id="subtotal"></strong></div>
+<p class="taxLine" id="cartTax"></p>
 <p id="message" role="status">Proefversie · Geen betaling of verzending.</p>
 <button class="btn btn--primary btn--block" id="finish">Plaats proefbestelling →</button>
 <button class="link" id="continue">Verder winkelen</button>
@@ -67,8 +74,8 @@
         <a href="contact.html">Contact</a>
         <a href="index.html#vragen">Veelgestelde vragen</a>
         <a href="privacy.html">Privacyverklaring</a>
-        <a href="index.html#wachtlijst">Wachtlijst</a>
+        <a href="wachtlijst.html">Wachtlijst</a>
       </nav>
     </div>
   </footer>
-<script src="assets/js/shop.js?v=2"></script></body></html>
+<script src="assets/js/shop.js?v=ww12"></script></body></html>

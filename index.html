@@ -11,18 +11,19 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:image" content="assets/img/hero-deur.webp">
-  <link rel="icon" href="assets/img/logo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/shop.css?v=cta">
-<link rel="stylesheet" href="assets/css/store.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/shop.css?v=ww13">
+<link rel="stylesheet" href="assets/css/store.css?v=ww13">
   <link rel="stylesheet" href="assets/css/kijktips.css?v=2">
-  <link rel="stylesheet" href="assets/css/watercheck.css?v=3">
+  <link rel="stylesheet" href="assets/css/watercheck.css?v=ww13">
 <style>#nationalNotice{color:white;max-width:295px;font-size:15px;line-height:1.35;padding:10px 0}#nationalNotice strong{color:#cef478}#chips[hidden]{display:none!important}</style>
-  <link rel="stylesheet" href="assets/css/service.css?v=2">
+  <link rel="stylesheet" href="assets/css/service.css?v=ww13">
+  <link rel="stylesheet" href="assets/css/header.css">
 </head>
 <body>
   <a class="skip" href="#check">Naar de adrescheck</a>
@@ -39,7 +40,7 @@
         <a href="#vragen">Vragen</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <a class="btn btn--primary btn--sm" href="waterproducten.html">Waterproducten</a>
+      <a class="btn btn--primary btn--sm" href="waterproducten.html">Producten</a>
     </div>
   </header>
 
@@ -106,9 +107,19 @@
             <p id="resSub"></p>
             <svg viewBox="0 0 540 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#267c75" d="M0 25 Q80 -5 175 32 T355 32 T540 28V80H0Z"/><path fill="#56b7a3" d="M0 42 Q98 78 205 40 T395 44 T540 37V80H0Z"/></svg>
           </div>
-          <a class="mobileBags" href="zakken.html">Bekijk waterzakken <span aria-hidden="true">→</span></a>
-          <div id="nationalNotice" hidden><strong>Landelijke proef</strong><br>Alleen gebouwscores bij 70 mm regen in één uur.</div><div class="chips chips--seg" id="chips" role="radiogroup" aria-label="Kies een bui"></div>
           </div>
+          <section id="estimate" aria-labelledby="estimateTitle" hidden>
+            <img src="assets/img/vijf-zakken.svg" alt="">
+            <div class="estimateCopy">
+              <strong id="estimateLabel">Ons advies voor uw huis</strong>
+              <h3 id="estimateTitle"></h3>
+            </div>
+            <a class="btn" id="estimateLink" href="zakken.html">Bekijk onze waterzakken <span aria-hidden="true">→</span></a>
+            <details id="estimateWhy"><summary>Hoe hebben wij dit berekend?</summary>
+              <p id="estimateBasis"></p>
+              <p>We rekenen met vijf zakken per deur van ongeveer 90 cm. Dit is een startvoorraad, geen garantie dat de zakken de getoonde waterhoogte tegenhouden.</p>
+            </details>
+          </section>
           <div id="mapCard" hidden>
             <h3 class="sr-only">Water rond je huis</h3>
             <div class="mapView">
@@ -128,19 +139,20 @@
                 <ul class="maplegend maplegend--gebouw" id="legendGebouwen" aria-label="FCAB-klassen"></ul>
                 <p class="maplegend__title">Water op straat</p>
                 <ul class="maplegend" id="legendWater" aria-label="Waterdiepte op straat"></ul>
-                <p id="mapExplanation">De kaart volgt de bui die je kiest.</p>
+                <p id="mapExplanation"></p>
               </div>
               </details><details class="mapsources">
                 <summary>Bronnen</summary>
-                <p>Berekend met de Klimaateffectatlas (2026): waterdiepte bij hevige neerslag (70 en 90 mm in een uur) en de FCAB-omgevingsscore wateroverlast. Het gaat om regenwater dat op straat blijft staan, niet om rivieren, meren of zee (kijk daarvoor op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">overstroomik.nl</a>). De bui van 90 mm en de straatkaart zijn alleen beschikbaar in Utrecht en omgeving. Geen garantie.</p>
+                <p><strong>Achtergrondkaart</strong> · BRT Achtergrondkaart van het Kadaster via <a href="https://www.pdok.nl/introductie/-/article/basisregistratie-topografie-achtergrondkaarten-brt-a-" target="_blank" rel="noopener">PDOK</a>.</p>
+                <p><strong>Adressen en gebouwen</strong> · <a href="https://www.kadaster.nl/zakelijk/producten/adressen-en-gebouwen/bag-viewer" target="_blank" rel="noopener">Basisregistratie Adressen en Gebouwen (BAG)</a> via PDOK.</p>
+                <p><strong>Water op straat en gebouwkleuren</strong> · <a href="https://www.klimaateffectatlas.nl/" target="_blank" rel="noopener">Klimaateffectatlas, 2026</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>). Waterwal gebruikt de waterdiepte bij 70 mm regen in één uur en de FCAB-omgevingsscore voor wateroverlast. De laag met water op straat is alleen beschikbaar rond Utrecht.</p>
                 <p id="resBron"></p>
-                <p>Kaart: Klimaateffectatlas, 2026 (CC BY 4.0).</p>
+                <p>De kaart toont een berekend regenscenario. Kijk voor overstromingen vanuit rivieren, meren en zee op <a href="https://www.overstroomik.nl" target="_blank" rel="noopener">Overstroom ik?</a></p>
               </details>
             </div>
           </div>
           <div class="recommend">
             <h3 id="nextTitle"></h3><p id="nextText"></p>
-            <a class="mobileProducts" href="waterproducten.html">Bekijk onze producten →</a>
             <a id="buyBags" class="btn" href="zakken.html"></a>
           </div>
           <a class="btn btn--primary" href="#advies" id="toAdvice">Bekijk mijn zakkenadvies <span aria-hidden="true">↓</span></a>
@@ -280,11 +292,11 @@
             </fieldset>
 
             <div class="summary__price">
-              <span>Richtprijs</span>
+              <span>Prijs</span>
               <strong id="sumPrice">€ 0</strong>
             </div>
-            <p class="hint" id="sumPriceHint">€ 10 per zak</p>
-            <a class="btn btn--primary btn--block" href="#wachtlijst" id="adviceCta">Zet me op de wachtlijst met dit advies</a>
+            <p class="hint" id="sumPriceHint">€ 9,99 per zak</p>
+            <a class="btn btn--primary btn--block" href="zakken.html" id="adviceCta">Bekijk onze waterzakken</a>
             <p class="fineprint">Dit is een schatting. De maten van een opgezwollen zak meten we nog exact na.</p>
           </aside>
         </div>
@@ -362,7 +374,7 @@
     <section class="section section--alt" id="vragen">
       <div class="wrap wrap--narrow">
         <div class="section__head">
-          <h2>Eerlijke antwoorden</h2>
+          <h2>Veelgestelde vragen</h2>
         </div>
         <div class="faq">
           <details>
@@ -379,7 +391,7 @@
           </details>
           <details>
             <summary>Hoe betrouwbaar is de kaart?</summary>
-            <p>Alles komt uit de Klimaateffectatlas: landelijke berekeningen van waar regenwater blijft staan bij een wolkbreuk van 70 mm en van 90 mm in een uur, op een raster van 50 bij 50 cm. In deze proef tonen we buiten Utrecht en omgeving alleen de gebouwscore bij 70 mm. Voor de bui van 70 mm gebruiken we de officiële FCAB-omgevingsscore per gebouw. Voor de bui van 90 mm bestaat die score niet; die rekenen we zelf op dezelfde manier uit (het diepste water vlak langs de gevel). Het zijn berekeningen: ze laten zien wat er kán gebeuren, niet wat er zeker gebeurt. Een drempel, kelderingang of verhoogde stoep zit er niet in.</p>
+            <p>De Klimaateffectatlas laat zien hoeveel water er bij 70 mm regen in één uur rond je gebouw kan staan. We gebruiken de FCAB-omgevingsscore of berekenen die met dezelfde methode. Het model kent de hoogte van je drempel niet. Buiten Utrecht en omgeving tonen we alleen de gebouwscore.</p>
           </details>
           <details>
             <summary>Wat betekent het als mijn gebouw rood kleurt?</summary>
@@ -387,7 +399,7 @@
           </details>
           <details>
             <summary>Mijn gebouw is wit. Heb ik dan niets nodig?</summary>
-            <p>Bij deze buien blijft er volgens de berekening weinig water tegen je gevel staan. Dat zegt niets over rivieren, meren of zee; kijk daarvoor op overstroomik.nl. Staat er bij jou weleens water tegen de drempel na een zware bui, dan kunnen waterzakken helpen om regenwater buiten te houden.</p>
+            <p>Bij deze bui blijft er volgens de berekening weinig water tegen je gevel staan. Dat zegt niets over rivieren, meren of zee; kijk daarvoor op overstroomik.nl. Staat er bij jou weleens water tegen de drempel na een zware bui, dan kunnen waterzakken helpen om regenwater buiten te houden.</p>
           </details>
           <details>
             <summary>Wat doe ik met de zakken na gebruik?</summary>
@@ -395,53 +407,12 @@
           </details>
           <details>
             <summary>Wanneer kan ik bestellen en wat kost het?</summary>
-            <p>We zijn nog niet open. De richtprijs is € 10 per zak, voor zowel zwart als wit. Zet je op de wachtlijst, dan mailen we je zodra de verkoop start.</p>
+            <p>We zijn nog niet open. De prijs is € 9,99 per zak, voor zowel zwart als wit.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ───────────── Wachtlijst ───────────── -->
-    <section class="section band" id="wachtlijst">
-      <div class="wrap band__grid">
-        <div class="section__head">
-          <h2>Als eerste weten wanneer Waterwal te koop is?</h2>
-          <p class="lede">We zijn nog niet open. Laat je e-mailadres achter en we mailen je zodra de verkoop start.</p>
-        </div>
-        <div>
-        <form class="waitlist" id="waitForm" novalidate>
-          <p class="waitlist__advice" id="waitAdvice" hidden>
-            <label class="checkbox">
-              <input type="checkbox" id="waitIncl" checked>
-              <span>Stuur mijn advies mee: <strong id="waitAdviceText"></strong></span>
-            </label>
-          </p>
-          <div class="waitlist__row">
-            <div class="field">
-              <label for="email">E-mailadres</label>
-              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="naam@voorbeeld.nl" required aria-describedby="waitMsg">
-            </div>
-            <button class="btn btn--light" type="submit" id="waitBtn">
-              <span class="btn__label">Zet me op de wachtlijst</span>
-              <span class="spinner" aria-hidden="true"></span>
-            </button>
-          </div>
-          <div class="hp" aria-hidden="true"><label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <label class="checkbox">
-            <input type="checkbox" id="consent" required>
-            <span>Ja, mail me als Waterwal te koop is. Ik heb de <a href="privacy.html">privacyverklaring</a> gelezen.</span>
-          </label>
-          <p class="waitlist__msg" id="waitMsg" role="status" aria-live="polite"></p>
-        </form>
-
-        <div class="waitlist__done" id="waitDone" hidden>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.500 24.500l6.500 6.500 13-14"/></svg>
-          <h3 id="waitDoneTitle">Je staat erop.</h3>
-          <p id="waitDoneText">We mailen je zodra de verkoop start.</p>
-        </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -455,14 +426,13 @@
         <a href="contact.html">Contact</a>
         <a href="index.html#vragen">Veelgestelde vragen</a>
         <a href="privacy.html">Privacyverklaring</a>
-        <a href="index.html#wachtlijst">Wachtlijst</a>
       </nav>
       <p class="site-footer__src">Waterdiepte en FCAB-omgevingsscore: Klimaateffectatlas, 2026 (CC BY 4.0). Adressen, gebouwen en kaart: PDOK en Kadaster (BAG). De uitkomst is een indicatie, geen garantie.</p>
     </div>
   </footer>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js?v=nl5"></script>
+  <script src="assets/js/config.js?v=ww12"></script>
+  <script src="assets/js/main.js?v=ww12"></script>
 
   <script src="assets/js/hero-video.js"></script>
   <script src="assets/js/kijktips.js"></script>
