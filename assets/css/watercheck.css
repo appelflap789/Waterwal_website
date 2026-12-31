@@ -165,7 +165,7 @@
  @media(max-width:365px){.shopNow svg{display:none}}
 
 /* Compacte watercheck */
-.mapOptions,.mobileRisk,#estimateWhy summary b{display:none}
+.mapOptions,#estimateWhy summary b{display:none}
 @media(max-width:760px){
  #uitkomst .location small,#result #resRisk,#estimate img,#map .map__pin:after{display:none}
  #uitkomst .location h2{font-size:16px}
@@ -192,8 +192,14 @@
  .mapOptions:after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg);margin-top:-4px}
  .mapOptions[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
  #result .mapOptions[aria-expanded=false]+.mapFooter{display:none}
- #result .mobileRisk{display:block;width:100%;font-size:15px}
  #result #mapOptionsPanel{padding:6px 16px 12px}
  #result #mapCard .maptoggles{display:flex;flex-basis:100%;gap:16px}
  #result .mapFooter .mapsources summary,.mapFooter .maptoggle{font-size:14px}
+}
+
+.riskWord{white-space:nowrap;font-weight:700}
+.riskWord:before{content:'';display:inline-block;width:.68em;height:.68em;border-radius:50%;background:var(--risk-color);margin-right:.32em;vertical-align:.03em}
+@media(max-width:760px){
+ #estimate #estimateLabel{font-size:15px}
+ #estimate #estimateTitle{text-wrap:balance}
 }

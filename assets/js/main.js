@@ -254,14 +254,20 @@
       state.address = place.name; state.coords = place.coords;
       input.value = place.name;
       showResultLoading();
-      return getRecord(place);
+      // An address match is enough for general advice, even without a building score.
+      return getRecord(place).catch(err => ({
+        value: '1,1,-1,-1,0',
+        national: !localPostcodes.has((place.postcode || '').slice(0,4)),
+        unavailable: !err.noData
+      }));
     }).then(function (rec) {
       // "k70,k90,d70,d90,f,type,nat70,nat90"; de site gebruikt alleen de bui van 70 mm.
       const [k, , cm, , official, kind, wet] = rec.value.split(',').map(Number);
       state.profile = { kind, wet };
       $('#estimateWhy').open = false;
       coverage(rec.national);
-      state.klasse = k || 1;
+      state.klasse = C.KLASSEN[k] && (k < 3 || (Number.isFinite(cm) && cm >= 2)) ? k : 1;
+      state.unavailable = rec.unavailable;
       state.depth = cm >= 2 && !(rec.national && k === 2) ? cm / 100 : null;
       state.fcabOfficial = official === 1;
       setMsg('');
@@ -304,19 +310,32 @@
   const panel = $('#estimate');
   function renderHomeAdvice({kind, wet}) {
     // Same door assumptions as the profile model. Shared / unknown: one entrance only.
-    const known = [1,2,3].includes(kind);
+    const risk = C.KLASSEN[state.klasse];
+    const scored = state.klasse >= 3;
+    const known = scored && [1,2,3].includes(kind) && (kind !== 1 || Number.isFinite(wet));
     const doors = !known ? 1 : kind === 1 && wet >= 3 ? 3 : 2;
     const total = doors * 5;
     const shape = ['', 'een mogelijk vrijstaand pand', 'een aangebouwd pand', 'een pand in een rij'][kind];
-    $('#estimateLabel').textContent = known ? 'Ons advies voor je huis' : 'Ons advies voor één ingang';
-    $('#estimateTitle').textContent = total + ' waterzakken';
+    const label = $('#estimateLabel');
+    label.textContent = known ? 'Ons advies bij ' : 'Algemeen advies';
+    if (scored) {
+      const badge = document.createElement('span');
+      badge.className = 'riskWord';
+      badge.style.setProperty('--risk-color', risk.color);
+      badge.style.color = state.klasse >= 6 ? risk.color : '#923131';
+      badge.textContent = (state.klasse === 5 ? 'gemiddeld' : risk.name.toLowerCase()) + ' risico';
+      if (!known) label.append(' bij ');
+      label.append(badge);
+    }
+    $('#estimateTitle').textContent = total + (known ? ' waterzakken' : ' waterzakken per deur');
     $('#estimateLink').href = 'zakken.html?aantal=' + total;
     $('#estimateBasis').textContent = known
       ? 'De BAG-gegevens wijzen op ' + shape + '. ' +
         (doors === 3 ? 'De kaart toont water aan minstens drie kanten. ' : '') +
         'We schatten ' + doors + ' buitendeuren. Het werkelijke aantal staat niet in de BAG.'
-      : (kind === 4 ? 'Dit pand heeft meerdere adressen.' : 'Het woningtype is onbekend.') +
-        ' We rekenen daarom met één ingang op straatniveau.';
+      : !scored ? 'Er is geen betrouwbare risicoklasse voor dit pand. Dit advies geldt per deur en is niet afgestemd op jouw woning.'
+      : (kind === 4 ? 'Dit pand heeft meerdere adressen.' : 'We kunnen het aantal buitendeuren niet bepalen.') +
+        ' Het advies geldt per ingang op straatniveau.';
   }
 
   function renderVerdict() {
@@ -327,15 +346,15 @@
     var bron = state.fcabOfficial ? 'FCAB-omgevingsscore van de Klimaateffectatlas'
       : 'berekend volgens de FCAB-methode (dit gebouw staat niet in de FCAB-kaart)';
     $('#resBron').textContent = 'Kleur van je gebouw: ' + bron + '.';
-    const atRisk = k >= 3;
+
     $('#resRiskLabel').textContent = k < 3 ? K.name === 'Geen' ? 'Geen hinder verwacht' : 'Onbekend' : 'Risico: ' + K.name.toLowerCase();
-    $('.mobileRisk').textContent = $('#resRiskLabel').textContent;
+    if (k === 1) $('#resBron').textContent = 'Voor dit gebouw is geen betrouwbare risicoklasse beschikbaar.';
     $('#mapKey').style.setProperty('--swatch',K.color);
     $('#mapKey').textContent = k===1 ? 'Geen gegevens voor dit gebouw' : 'Jouw gebouw · ' + K.range + ' tegen de gevel';
     const low = k === 2;
-    panel.hidden = !atRisk;
-    $('.recommend').hidden = atRisk;
-    if (atRisk) renderHomeAdvice(state.profile);
+    panel.hidden = low;
+    $('.recommend').hidden = !low;
+    if (!low) renderHomeAdvice(state.profile);
     $('#nextTitle').textContent = low ? 'Goed nieuws voor jouw adres' : 'Onvoldoende gegevens';
     $('#nextText').textContent = low ? 'Volgens de kaart blijft het water bij deze bui onder de 2 cm.' : 'Voor dit gebouw kunnen we het risico niet bepalen.';
     $('#buyBags').textContent = 'Ontdek onze waterzakken →';
@@ -415,7 +434,7 @@
   function renderHeadline() {
     var d = state.depth;
     $('#resAddr').textContent = state.address;
-    if (state.klasse === 1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent='Geen gebouwgegevens bij deze bui.'; } else if (d == null) {
+    if (state.klasse === 1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent=state.unavailable ? 'De risicogegevens zijn tijdelijk niet beschikbaar.' : 'Geen betrouwbare risicoklasse voor dit pand.'; } else if (d == null) {
       $('#resPre').textContent = ''; $('#resValue').textContent = state.national ? '< 2 cm' : 'Droog'; $('#resPost').textContent = '';
       $('#resSub').textContent = 'Bij extreme regen verwachten we hier minder dan 2 cm water.';
     } else {
