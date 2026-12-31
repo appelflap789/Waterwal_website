@@ -203,3 +203,7 @@
  #estimate #estimateLabel{font-size:15px}
  #estimate #estimateTitle{text-wrap:balance}
 }
+
+#result #resRisk[hidden]{display:none}
+#result.noDepth #resValue{font-size:clamp(24px,6.8vw,40px);letter-spacing:-.03em}
+#result:has(#resRisk[hidden]) #resSub{max-width:62ch}

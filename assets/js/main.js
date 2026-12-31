@@ -221,9 +221,9 @@
     if(hits.length!==1 || hits[0].properties.identificatie_bag!==ids[0])throw fail('noData');
     const p=hits[0].properties;
     const k=Number(Object.keys(C.KLASSEN).find(key=>C.KLASSEN[key].range===p.waterdiepte_klasse));
-    if(!k || k<2 || !Number.isFinite(p.waterdiepte_p99) || p.waterdiepte_p99<0)throw fail('noData');
+    if((!k && p.waterdiepte_klasse !== 'Onbekend') || !Number.isFinite(p.waterdiepte_p99) || p.waterdiepte_p99<0)throw fail('noData');
     const cm=Math.round(p.waterdiepte_p99*100);
-    return {value:[k,1,cm,-1,1].join(','),national:true};
+    return {value:[k || 1,1,cm,-1,1].join(','),national:true};
   }
   function coverage(national){
     state.national=national;
@@ -267,7 +267,7 @@
       $('#estimateWhy').open = false;
       coverage(rec.national);
       state.klasse = C.KLASSEN[k] && (k < 3 || (Number.isFinite(cm) && cm >= 2)) ? k : 1;
-      state.unavailable = rec.unavailable;
+      state.indication = state.klasse === 1 && Number.isFinite(cm) && cm >= 0 ? cm : null;
       state.depth = cm >= 2 && !(rec.national && k === 2) ? cm / 100 : null;
       state.fcabOfficial = official === 1;
       setMsg('');
@@ -294,6 +294,7 @@
     $('#mapGebouwen').checked = true;
     $('#mapWater').checked = true;
     $('#mapCard').hidden=true;
+    resultEl.classList.remove('noDepth');
     $('#resAddr').textContent = state.address;
     $('#resPre').textContent = ''; $('#resValue').textContent = '00 cm'; $('#resPost').textContent = '';
     $('#resSub').textContent = 'We zoeken je gebouw op…';
@@ -333,7 +334,7 @@
       ? 'De BAG-gegevens wijzen op ' + shape + '. ' +
         (doors === 3 ? 'De kaart toont water aan minstens drie kanten. ' : '') +
         'We schatten ' + doors + ' buitendeuren. Het werkelijke aantal staat niet in de BAG.'
-      : !scored ? 'Er is geen betrouwbare risicoklasse voor dit pand. Dit advies geldt per deur en is niet afgestemd op jouw woning.'
+      : !scored ? 'Er is geen betrouwbare risicoklasse voor dit pand. De kleuren van omliggende huizen geven alleen informatie over die huizen. Het advies geldt per deur.'
       : (kind === 4 ? 'Dit pand heeft meerdere adressen.' : 'We kunnen het aantal buitendeuren niet bepalen.') +
         ' Het advies geldt per ingang op straatniveau.';
   }
@@ -359,7 +360,7 @@
     $('#nextText').textContent = low ? 'Volgens de kaart blijft het water bij deze bui onder de 2 cm.' : 'Voor dit gebouw kunnen we het risico niet bepalen.';
     $('#buyBags').textContent = 'Ontdek onze waterzakken →';
     $('#buyBags').hidden = !low;
-    box.hidden = false;
+    box.hidden = k === 1;
   }
 
   const compact = window.matchMedia('(max-width: 760px)');
@@ -434,7 +435,18 @@
   function renderHeadline() {
     var d = state.depth;
     $('#resAddr').textContent = state.address;
-    if (state.klasse === 1) { $('#resPre').textContent=''; $('#resValue').textContent='Onbekend'; $('#resPost').textContent=''; $('#resSub').textContent=state.unavailable ? 'De risicogegevens zijn tijdelijk niet beschikbaar.' : 'Geen betrouwbare risicoklasse voor dit pand.'; } else if (d == null) {
+    const approximate = state.indication != null;
+    resultEl.classList.toggle('noDepth', state.klasse === 1 && !approximate);
+    if (state.klasse === 1) {
+      $('#resPre').textContent = approximate && state.indication >= 2 ? 'Circa' : '';
+      $('#resValue').textContent = approximate
+        ? (state.indication < 2 ? '< 2 cm' : fmtDepth(state.indication / 100))
+        : 'Risico onbekend';
+      $('#resPost').textContent = approximate ? 'water' : '';
+      $('#resSub').textContent = approximate
+        ? 'Indicatie bij extreme regen. Nieuwbouw kan nog ontbreken in het hoogtemodel.'
+        : 'Voor dit huis is geen score beschikbaar. Bekijk de kleuren van de huizen in de buurt op de kaart.';
+    } else if (d == null) {
       $('#resPre').textContent = ''; $('#resValue').textContent = state.national ? '< 2 cm' : 'Droog'; $('#resPost').textContent = '';
       $('#resSub').textContent = 'Bij extreme regen verwachten we hier minder dan 2 cm water.';
     } else {
@@ -493,7 +505,8 @@
       updateMapLayer();
       $('.locate').hidden = false;
       setTimeout(function () { map.invalidateSize(); }, 60);
-    }).catch(function () { $('#map').textContent='Kaart tijdelijk niet beschikbaar.'; });
+    }).catch(function () { $('#map').textContent='Kaart tijdelijk niet beschikbaar.';
+      if (resultEl.classList.contains('noDepth')) $('#resSub').textContent='Voor dit huis is geen score beschikbaar. Probeer het later opnieuw.'; });
   }
   function updateMapLayer() {
     if (!map) return;
