@@ -283,6 +283,7 @@
   /* ───────── resultaat ───────── */
   var resultEl = $('#result');
   function showResultLoading() {
+    optionsButton.setAttribute('aria-expanded', 'false');
     $$('.mapFooter details').forEach(item => { item.open = false; });
     $('#mapGebouwen').checked = true;
     $('#mapWater').checked = true;
@@ -296,6 +297,10 @@
     resultEl.classList.add('is-loading');
   }
 
+  const optionsButton = $('.mapOptions');
+  optionsButton.addEventListener('click', () => {
+    optionsButton.setAttribute('aria-expanded', optionsButton.getAttribute('aria-expanded') !== 'true');
+  });
   const panel = $('#estimate');
   function renderHomeAdvice({kind, wet}) {
     // Same door assumptions as the profile model. Shared / unknown: one entrance only.
@@ -303,7 +308,7 @@
     const doors = !known ? 1 : kind === 1 && wet >= 3 ? 3 : 2;
     const total = doors * 5;
     const shape = ['', 'een mogelijk vrijstaand pand', 'een aangebouwd pand', 'een pand in een rij'][kind];
-    $('#estimateLabel').textContent = known ? 'Ons advies voor uw huis' : 'Ons advies voor één ingang';
+    $('#estimateLabel').textContent = known ? 'Ons advies voor je huis' : 'Ons advies voor één ingang';
     $('#estimateTitle').textContent = total + ' waterzakken';
     $('#estimateLink').href = 'zakken.html?aantal=' + total;
     $('#estimateBasis').textContent = known
@@ -324,6 +329,7 @@
     $('#resBron').textContent = 'Kleur van je gebouw: ' + bron + '.';
     const atRisk = k >= 3;
     $('#resRiskLabel').textContent = k < 3 ? K.name === 'Geen' ? 'Geen hinder verwacht' : 'Onbekend' : 'Risico: ' + K.name.toLowerCase();
+    $('.mobileRisk').textContent = $('#resRiskLabel').textContent;
     $('#mapKey').style.setProperty('--swatch',K.color);
     $('#mapKey').textContent = k===1 ? 'Geen gegevens voor dit gebouw' : 'Jouw gebouw · ' + K.range + ' tegen de gevel';
     const low = k === 2;

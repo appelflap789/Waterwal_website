@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="assets/css/shop.css?v=ww15">
 <link rel="stylesheet" href="assets/css/store.css?v=ww15">
   <link rel="stylesheet" href="assets/css/kijktips.css?v=3">
-  <link rel="stylesheet" href="assets/css/watercheck.css?v=ww15">
+  <link rel="stylesheet" href="assets/css/watercheck.css?v=ww16">
   <link rel="stylesheet" href="assets/css/service.css?v=ww15">
   <link rel="stylesheet" href="assets/css/header.css">
 </head>
@@ -69,7 +69,7 @@
             </div>
             <p class="check__msg" id="checkMsg" role="status" aria-live="polite"></p>
           </form>
-          <a class="shopNow" href="waterproducten.html"><span>Of bekijk <em style="font-style:normal;text-decoration:underline;text-underline-offset:0.15em">meteen</em> onze producten tegen wateroverlast</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+          <a class="shopNow" href="waterproducten.html"><span>Of bekijk onze producten tegen wateroverlast</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
           </div>
 
           <details class="hero__sources">
@@ -112,11 +112,11 @@
           <section id="estimate" aria-labelledby="estimateTitle" hidden>
             <img src="assets/img/vijf-zakken.svg" alt="">
             <div class="estimateCopy">
-              <strong id="estimateLabel">Ons advies voor uw huis</strong>
+              <strong id="estimateLabel">Ons advies voor je huis</strong>
               <h3 id="estimateTitle"></h3>
             </div>
             <a class="btn" id="estimateLink" href="zakken.html">Bekijk onze waterzakken <span aria-hidden="true">→</span></a>
-            <details id="estimateWhy"><summary>Hoe hebben wij dit berekend?</summary>
+            <details id="estimateWhy"><summary aria-label="Hoe hebben wij dit berekend?"><span>Hoe hebben wij dit berekend?</span><b aria-hidden="true">i</b></summary>
               <p id="estimateBasis"></p>
               <p>We rekenen met vijf zakken per deur van ongeveer 90 cm. Dit is een startvoorraad, geen garantie dat de zakken de getoonde waterhoogte tegenhouden.</p>
             </details>
@@ -129,8 +129,10 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2"/></svg>
               </button>
             </div>
-            <div class="mapFooter">
-              <p class="gestureHint">Verschuif en zoom met twee vingers.</p><p class="mapKey" id="mapKey"></p>
+            <button type="button" class="mapOptions" aria-controls="mapOptionsPanel" aria-expanded="false">Kaartdetails</button>
+            <div class="mapFooter" id="mapOptionsPanel">
+              <strong class="mobileRisk"></strong>
+              <p class="mapKey" id="mapKey"></p>
               <div class="maptoggles" role="group" aria-label="Wat wil je op de kaart zien?">
                 <label class="maptoggle"><input type="checkbox" id="mapGebouwen" checked> Gebouwen</label>
                 <label class="maptoggle"><input type="checkbox" id="mapWater" checked> Water op straat</label>
@@ -289,7 +291,7 @@
   </footer>
 
   <script src="assets/js/config.js?v=ww15"></script>
-  <script src="assets/js/main.js?v=ww15"></script>
+  <script src="assets/js/main.js?v=ww16"></script>
 
   <script src="assets/js/hero-video.js"></script>
   <script src="assets/js/kijktips.js"></script>

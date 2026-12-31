@@ -47,7 +47,6 @@
 .mapView{position:relative;isolation:isolate;overflow:hidden}
 #result #mapCard .mapFooter{background:white}
 
-.gestureHint{display:none}
 @media(max-width:760px){
  html{scroll-padding-top:0}
  #uitkomst{padding-top:12px}
@@ -69,7 +68,6 @@
  #result #mapCard .maptoggles{display:contents}
  .maptoggle,.mapFooter .mapsources summary{font-size:12px;gap:4px;min-height:44px;letter-spacing:-.25px}
  .maptoggle input{margin:0;width:15px;height:15px}
- .gestureHint{display:block;order:5;flex-basis:100%;font-size:12px;color:#436458}
  #result .recommend{display:flex;align-items:stretch;gap:10px}
  #nextTitle{font-size:18px;line-height:1.15}
  #nextText{grid-column:1/-1;font-size:15px;margin:0}
@@ -165,3 +163,37 @@
  .hero--story .hero__media{margin-top:22px}
  }
  @media(max-width:365px){.shopNow svg{display:none}}
+
+/* Compacte watercheck */
+.mapOptions,.mobileRisk,#estimateWhy summary b{display:none}
+@media(max-width:760px){
+ #uitkomst .location small,#result #resRisk,#estimate img,#map .map__pin:after{display:none}
+ #uitkomst .location h2{font-size:16px}
+ #result .waterSummary{padding:20px 20px 16px}
+ #result .waterPanel{display:block}
+ #result .reading{font-size:21px}
+ #result #resValue{font-size:clamp(34px,10vw,44px)}
+ #result #resSub{margin:5px 0 0;color:#d4ede5;font-size:15px}
+ #estimate:not([hidden]){display:flex;align-items:stretch;position:relative;padding:16px 20px 20px;gap:12px;background:white}
+ #estimate .estimateCopy{padding-right:36px}
+ #estimate #estimateLabel{font-weight:500;font-size:14px}
+ #estimate #estimateTitle{margin:3px 0 0;font-size:clamp(22px,6.6vw,27px)}
+ #estimate #estimateWhy{order:1;margin:0}
+ #estimate #estimateWhy:not([open]){position:absolute;top:20px;right:13px;width:44px}
+ #estimate #estimateWhy[open] summary{position:absolute;top:20px;right:13px}
+ #estimate #estimateWhy summary{width:44px;height:44px}
+ #estimate #estimateWhy summary span,#estimate #estimateWhy summary:after{display:none}
+ #estimate #estimateWhy summary b{display:grid;place-items:center;border:1.5px solid currentColor;width:23px;height:23px;border-radius:50%;font:italic 700 16px Georgia}
+ #estimate #estimateWhy[open] b{color:white;background:#075844}
+ #estimate #estimateWhy p{margin:0 0 6px}
+ #result #estimateLink{order:2;margin:0;min-height:50px}
+ #result #map{height:clamp(226px,35svh,360px)}
+ #result .mapOptions{background:white;border:none;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 14px var(--font-body);color:#235a49;min-height:48px;cursor:pointer}
+ .mapOptions:after{content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg);margin-top:-4px}
+ .mapOptions[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+ #result .mapOptions[aria-expanded=false]+.mapFooter{display:none}
+ #result .mobileRisk{display:block;width:100%;font-size:15px}
+ #result #mapOptionsPanel{padding:6px 16px 12px}
+ #result #mapCard .maptoggles{display:flex;flex-basis:100%;gap:16px}
+ #result .mapFooter .mapsources summary,.mapFooter .maptoggle{font-size:14px}
+}
